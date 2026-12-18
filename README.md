@@ -1,6 +1,6 @@
 # 开源 IPA 合集（全能签版）
 
-全能签软件源，共 192 个免费开源 iOS 应用（2026-12-18 更新，原 99 个扩到 192 个）。
+全能签软件源，共 234 个免费开源 iOS 应用（2026-12-18 更新，原 99 个扩到 234 个）。
 
 添加链接（全能签 → 资源 → 软件源 → 右上角 + → 粘贴）：
 
@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/zaile520/quannengqian-source/main/altgallery-q
 - ztoooooo/sidestore 聚合源（下载链接已去掉 gh-proxy 加速前缀，直连 GitHub）
 - KB01111/Sideload-Sources
 - SideStore 社区源（SideStore/Community-Source）
-- kkkpc/IOSipa-AltGallery、DanielTheManiel/IOS-Repo
+- kkkpc/IOSipa-AltGallery、DanielTheManiel/IOS-Repo、Laincat 工具箱（laincat/AltStore，121 条过滤后）、Kahris 游戏移植源、Emily 源及 Nobuyomi、Quill、gterm 等官方单应用源
 - 官方单源：AltStore 官方、Provenance、PojavLauncher/Amethyst、iSH、Stremio、PokeMMO、RetroArch、红果独立版、轻松签、Pocket8、Henge、Bluebox、Asabunko、Vessel、Burrito、RandomBlock、DolphiniOS
 
 IPA 下载链接绝大多数直连各项目 GitHub 官方 Release，个别为项目官方 CDN（RetroArch buildbot、ScummVM、Stremio、PokeMMO、Clip、Angel Aura Amethyst、音多、轻松签）。未签名，安装需自备证书。

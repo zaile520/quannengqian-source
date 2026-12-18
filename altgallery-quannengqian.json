@@ -1,6 +1,6 @@
 {
   "name": "开源 IPA 合集（全能签版）",
-  "message": "GitHub 免费开源 IPA 合集，共 192 个：聚合 AltGallery、KB01111、SideStore 社区等正规开源源，IPA 直连各项目 GitHub 官方发布（个别为项目官方 CDN），未签名需自备证书。已剔除破解/修改版/解锁版。装之前注意证书包名冲突，别覆盖 Facet。",
+  "message": "GitHub 免费开源 IPA 合集，共 234 个：聚合 AltGallery、KB01111、SideStore 社区等正规开源源，IPA 直连各项目 GitHub 官方发布（个别为项目官方 CDN），未签名需自备证书。已剔除破解/修改版/解锁版。装之前注意证书包名冲突，别覆盖 Facet。",
   "identifier": "altgallery.quannengqian",
   "sourceURL": "https://raw.githubusercontent.com/zaile520/quannengqian-source/main/altgallery-quannengqian.json",
   "sourceicon": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/assets/icon.png",
@@ -78,6 +78,20 @@
       "size": "15039389"
     },
     {
+      "name": "AIOStreams",
+      "type": "1",
+      "bundleIdentifier": "io.github.aiostreams-ios.app",
+      "version": "1.5.1",
+      "versionDate": "2026-12-18T00:14:33Z",
+      "versionDescription": "Your AIOStreams server, played through AetherEngine.\nAn unofficial iPhone and iPad port of the AIOStreams app. It runs AIOStreams' own web app over AetherEngine, with HDR10, HDR10+, Dolby Vision and Atmos, trailers, Picture in Picture and downloads. Not affiliated with AIOStreams or AetherEngine.",
+      "lock": "0",
+      "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.1/AIOStreams.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/wizaarddlabs/aiostreams-applebuilds/main/AIOStreams/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "6152DF",
+      "size": "24786619"
+    },
+    {
       "name": "AirCard-iOS",
       "type": "1",
       "bundleIdentifier": "com.mak5er.aircard",
@@ -146,6 +160,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniBaka/icon.webp",
       "tintColor": "60B0F0",
       "size": "23663604"
+    },
+    {
+      "name": "AniBee",
+      "type": "1",
+      "bundleIdentifier": "com.toji.anibee",
+      "version": "2.5.0",
+      "versionDate": "2026-12-10",
+      "versionDescription": "影音娱乐 · 上游 sezkc16\n基于 AniList 的动漫客户端，支持搜索、追番进度、字幕与配音切换、种子串流播放和离线下载\n\n上游项目：https://github.com/sezkc16/anibee\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "lock": "0",
+      "downloadURL": "https://github.com/sezkc16/anibee/releases/download/v2.5.0/AniBee-2.5.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/sezkc16.png?size=460",
+      "tintColor": "36D9AD",
+      "size": "29266262"
     },
     {
       "name": "AniCh",
@@ -232,6 +260,34 @@
       "size": "42483616"
     },
     {
+      "name": "ARMSX2 Nightly",
+      "type": "1",
+      "bundleIdentifier": "com.armsx2.ios.nightly",
+      "version": "2.6.1-nightly.20261214.0451",
+      "versionDate": "2026-12-14",
+      "versionDescription": "PlayStation 2 模拟器（每日构建）\nPlayStation 2 模拟器的 iOS 每日构建版。上游仅发布预览构建，版本可能变化或不稳定；未签名安装包来自上游 GitHub Release。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/ARMSX2/ARMSX2",
+      "lock": "0",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/ARMSX2/ARMSX2/nightly-20261214/platforms/ios/assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "D95F59",
+      "size": "42483616"
+    },
+    {
+      "name": "ARMSX3",
+      "type": "1",
+      "bundleIdentifier": "com.armsx3.ARMSX3",
+      "version": "0.0.5",
+      "versionDate": "2026-12-01",
+      "versionDescription": "PlayStation 3 模拟器（iOS 预览版）\n基于 RPCS3 的 PlayStation 3 模拟器 iOS 移植版，需 A14 或更新芯片、iOS 17.4 及以上。运行游戏还需要开启 JIT（应用自带启用器，需配对文件或 StikDebug），以及自行准备 PS3 系统软件与游戏镜像，两者均不随包提供。\n\n上游只发布 ad hoc 签名的 iOS 预览构建，用 AltStore / SideStore 重签可保留其 entitlements；当成完全未签名的包处理会丢失权限并在启动时退出。0.0.2 起包名改为 com.armsx3.ARMSX3，旧版存档与设置不会自动迁移，升级前请在旧版内使用「备份与恢复」导出。\n\n开源协议：GPL-2.0　·　项目主页：https://github.com/ARMSX2/ARMSX3",
+      "lock": "0",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/ARMSX2/ARMSX3/ios-0.0.5/ios/app/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "0EA5A4",
+      "size": "49793978"
+    },
+    {
       "name": "Asabunko",
       "type": "1",
       "bundleIdentifier": "io.github.stivengjekaj.asabunko",
@@ -244,6 +300,20 @@
       "iconURL": "https://raw.githubusercontent.com/Stiven-Gjekaj/Asabunko/main/assets/brand/icon-512.png",
       "tintColor": "E34659",
       "size": "6096963"
+    },
+    {
+      "name": "Audion",
+      "type": "1",
+      "bundleIdentifier": "com.audionplayer.audion",
+      "version": "1.6.2",
+      "versionDate": "2026-12-04",
+      "versionDescription": "Local-first music player, synced lyrics, custom themes & plugins\nAudion is a local-first, privacy-respecting music player built with Tauri and Rust. Play local lossless audio (FLAC, ALAC, WAV, OPUS, MP3, AAC) or stream from self-hosted servers and extensible community plugins with word/syllable-synced lyrics, custom CSS themes, equalizer, and background audio playback.",
+      "lock": "0",
+      "downloadURL": "https://github.com/dupitydumb/Audion/releases/download/v1.6.2/Audion-1.6.2-ios-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/dupitydumb/Audion/master/static/logo.png",
+      "tintColor": "1DB954",
+      "size": "14424134"
     },
     {
       "name": "BCD",
@@ -272,6 +342,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Beans-Music/icon.webp",
       "tintColor": "F0D050",
       "size": "8761833"
+    },
+    {
+      "name": "Beaver",
+      "type": "1",
+      "bundleIdentifier": "com.example.beavercloneios",
+      "version": "1.2.2",
+      "versionDate": "2026-09-24",
+      "versionDescription": "AI-powered voice notes\nA note-taking app with AI-powered transcription, summarization, and iCloud sync.",
+      "lock": "0",
+      "downloadURL": "https://github.com/mwelford2/BeaverClone/releases/download/v1.2.2/Beaver.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/mwelford2/BeaverClone/main/BeaverCloneiOS/Assets.xcassets/AppIcon.appiconset/icon_1024.png",
+      "tintColor": "6B4226",
+      "size": "2041949"
     },
     {
       "name": "BiliFast",
@@ -344,6 +428,20 @@
       "size": "857669"
     },
     {
+      "name": "Bondfather",
+      "type": "1",
+      "bundleIdentifier": "icedev.bondfather",
+      "version": "1.3",
+      "versionDate": "2026-12-07",
+      "versionDescription": "Estonian IPO tracker\nTracks upcoming Estonian public offerings from NASDAQ Baltic and sends daily notifications when new offerings appear.",
+      "lock": "0",
+      "downloadURL": "https://github.com/ayush000/bondfather/releases/download/v1.3/bondfather.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/ayush000/bondfather/main/bondfather/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "0A84FF",
+      "size": "12327391"
+    },
+    {
       "name": "Breeze",
       "type": "1",
       "bundleIdentifier": "com.zephyr.breeze",
@@ -356,6 +454,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/icon.webp",
       "tintColor": "E03030",
       "size": "29177806"
+    },
+    {
+      "name": "CaesarPad",
+      "type": "1",
+      "bundleIdentifier": "com.chrissotraidis.caesarpad",
+      "version": "0.1.0",
+      "versionDate": "2026-08-18T16:04:07Z",
+      "versionDescription": "Caesar III through Augustus, designed for iPad\nCaesar III through the Augustus engine, adapted for iPad with direct touch, interface scaling, map gestures and game-folder import.\n\nRequires files from your own legally purchased Caesar III copy. No game data is included. This is an iPad-focused developer preview; iPhone use is not validated even though the package declares both device families.\n\nSetup and support: https://github.com/chrissotraidis/caesarpad#readme",
+      "lock": "0",
+      "downloadURL": "https://github.com/chrissotraidis/caesarpad/releases/download/v0.1.0-preview.1/CaesarPad-0.1.0-preview.1-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/chrissotraidis/caesarpad/5a00d54e10577961887b67f9825aeef19aa1c06d/assets/ios/AppIcon.png",
+      "tintColor": "8B5A2B",
+      "size": "24309119"
     },
     {
       "name": "Camlo",
@@ -498,6 +610,20 @@
       "size": "720000"
     },
     {
+      "name": "CupO-X",
+      "type": "1",
+      "bundleIdentifier": "com.cupo.x",
+      "version": "1.0.29",
+      "versionDate": "2026-12-17",
+      "versionDescription": "影音娱乐 · 上游 kbykb\n跨平台影视与直播播放器，支持导入自定义影视订阅及 M3U、TXT 直播列表，并提供多音轨、字幕和断点续播。公开版不内置影视或直播源\n\n上游项目：https://github.com/kbykb/CupO-X\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "lock": "0",
+      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.29/CupO-X-v1.0.29-ios-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/kbykb/CupO-X/v1.0.20/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png",
+      "tintColor": "4E8DF5",
+      "size": "16857642"
+    },
+    {
       "name": "D2R Mobile",
       "type": "1",
       "bundleIdentifier": "org.d2rmobile.app",
@@ -510,6 +636,34 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/D2RMobile/icon.webp",
       "tintColor": "F09020",
       "size": "4435542"
+    },
+    {
+      "name": "Daggerfall Unity",
+      "type": "1",
+      "bundleIdentifier": "net.codex64.daggerfall",
+      "version": "0.1.9",
+      "versionDate": "2026-09-01T04:23:52Z",
+      "versionDescription": "The 1996 RPG on iPad and iPhone, with touch, controller and mods.\nAn iOS/iPadOS port of Daggerfall Unity, the open-source recreation of The Elder Scrolls II. Free, non-commercial and source-only. You supply your own copy of Daggerfall's arena2 folder; no game data is distributed.\n\nPre-alpha: expect rough edges. Touch layout, controller and keyboard/mouse support, real travel along roads, and loose-file mods are in. Full instructions and the mod guide live in README-iOS.md in the repository.",
+      "lock": "0",
+      "downloadURL": "https://github.com/Codex64ai/daggerfall-unity-ios/releases/download/v0.1.9-prealpha/DaggerfallUnity-iOS-v0.1.9-prealpha.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://codex64ai.github.io/daggerfall-unity-ios/icon.png",
+      "tintColor": "8B5A2B",
+      "size": "77942321"
+    },
+    {
+      "name": "DaggerPad",
+      "type": "1",
+      "bundleIdentifier": "com.chrissotraidis.daggerpad",
+      "version": "0.1.0",
+      "versionDate": "2026-08-18T16:04:10Z",
+      "versionDescription": "Daggerfall through Daggerfall Unity, rebuilt for iPad\nThe Elder Scrolls II: Daggerfall through the open-source Daggerfall Unity engine, rebuilt for iPad with Metal rendering, touch-first controls, Files-based setup, and keyboard, pointer and controller support. iPad only.\n\nRequires Daggerfall game files that you supply. No game data is included.\n\nSetup and support: https://github.com/chrissotraidis/daggerpad#readme",
+      "lock": "0",
+      "downloadURL": "https://github.com/chrissotraidis/daggerpad/releases/download/v0.1.0-preview.1/DaggerPad-0.1.0-preview.1-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/chrissotraidis/daggerpad/a96d0aebd81b51e40b894123b5029ea4b70c5332/Assets/Brand/DaggerPadAppIcon.png",
+      "tintColor": "7A2E1F",
+      "size": "61116938"
     },
     {
       "name": "Dartotsu",
@@ -666,6 +820,20 @@
       "size": "103764788"
     },
     {
+      "name": "Emerald Tablet",
+      "type": "1",
+      "bundleIdentifier": "com.chrissotraidis.emeraldtablet",
+      "version": "0.1.0",
+      "versionDate": "2026-08-24T19:21:07Z",
+      "versionDescription": "Pharaoh + Cleopatra through Akhenaten, designed for iPad\nPharaoh + Cleopatra through the open-source Akhenaten engine, with touch navigation and Apple Pencil support. Designed for iPad; the package also declares iPhone, which is less tested.\n\nRequires files from your own Pharaoh + Cleopatra copy. No game data is included.\n\nSetup and support: https://github.com/chrissotraidis/emeraldtablet#readme",
+      "lock": "0",
+      "downloadURL": "https://github.com/chrissotraidis/emeraldtablet/releases/download/v0.1.0-preview.1/EmeraldTablet-0.1.0-preview.1-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/chrissotraidis/emeraldtablet/07b7f8ac43c8ee750b40095c25153394697d617c/assets/ios/AppIcon.png",
+      "tintColor": "1E7F6E",
+      "size": "15512532"
+    },
+    {
       "name": "EmuPC",
       "type": "1",
       "bundleIdentifier": "io.github.emupc.EmuPC",
@@ -720,6 +888,20 @@
       "iconURL": "https://raw.githubusercontent.com/Stiven-Gjekaj/fernstone/main/assets/brand/icon-512.png",
       "tintColor": "5C9A3A",
       "size": "3333246"
+    },
+    {
+      "name": "FileManager",
+      "type": "1",
+      "bundleIdentifier": "com.xsxs18.FileManager",
+      "version": "1.3.3",
+      "versionDate": "2026-10-28",
+      "versionDescription": "Real security for your files, nothing else\nFileManager is a local, sideloaded file manager for iOS that treats security as a first-class feature instead of an afterthought. Hide folders, lock them behind Face ID, password-protect PDFs with a real owner/user password, and build AES-256 encrypted zip archives, all without an account, a server, or any analytics. A hidden second vault and a configurable self-destruct after repeated failed Face ID attempts are built in for anything that needs to stay truly private.",
+      "lock": "0",
+      "downloadURL": "https://github.com/xsxs18-dev/FileManager/releases/download/build-27/FileManager-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/xsxs18-dev/FileManager/main/FileManager/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "4CC2FF",
+      "size": "2879453"
     },
     {
       "name": "Firebird Emu",
@@ -792,6 +974,20 @@
       "size": "8292812"
     },
     {
+      "name": "FlyEQ",
+      "type": "1",
+      "bundleIdentifier": "io.github.janhurn9400.FlyEQ",
+      "version": "0.9.15",
+      "versionDate": "2026-12-17",
+      "versionDescription": "Battery, noise control and a real EQ for Airoha earbuds\nFlyEQ controls earbuds with an Airoha AB157x chip. Battery for both buds and the case, noise control, the factory EQ presets and your own EQs (simple, 10 bands or fully parametric). Personal Tuning adapts the sound to your ears after a short hearing test, and Find my sound builds an EQ from A/B comparisons with your own music. Share EQs as a QR code, card or file, and switch them from the widgets or the Dynamic Island. Native on iOS 26 with Liquid Glass. Open source (GPL-3.0).",
+      "lock": "0",
+      "downloadURL": "https://github.com/janhurn9400/FlyEQ/releases/download/v0.9.15/FlyEQ-0.9.15.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/janhurn9400/FlyEQ/main/altstore/icon.png",
+      "tintColor": "7B6CFF",
+      "size": "7593462"
+    },
+    {
       "name": "FmRadio",
       "type": "1",
       "bundleIdentifier": "com.oaife.radio",
@@ -832,6 +1028,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/icon.webp",
       "tintColor": "009051",
       "size": "7457780"
+    },
+    {
+      "name": "gterm",
+      "type": "1",
+      "bundleIdentifier": "io.github.madeye.gterm",
+      "version": "1.1",
+      "versionDate": "2026-06-01T01:23:39Z",
+      "versionDescription": "A Ghostty terminal, over SSH\ngterm is a real terminal for iOS. It renders with Ghostty's GPU engine for true xterm/VT emulation, connects straight to your servers over SSH, keeps your keys on device, and ships an AI command assistant that writes the commands for you.\n\nGPU-RENDERED TERMINAL\nReal xterm/VT emulation via Ghostty's libghostty, drawn on Metal.\n\nSSH-NATIVE\nConnects with swift-nio-ssh — password and public-key auth, a PTY shell, live window resizing, and trust-on-first-use host-key verification.\n\nKEYS STAY ON DEVICE\nImport Ed25519 / ECDSA private keys into the iOS Keychain — device-on",
+      "lock": "0",
+      "downloadURL": "https://github.com/madeye/gterm/releases/download/v1.1-2026060109/gterm-1.1-2026060109.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://madeye.github.io/gterm/assets/icon.png",
+      "tintColor": "2ECBE3",
+      "size": "18147048"
     },
     {
       "name": "GuoApp",
@@ -902,6 +1112,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/icon.webp",
       "tintColor": "60CDFF",
       "size": "8061957"
+    },
+    {
+      "name": "Hubblarr",
+      "type": "1",
+      "bundleIdentifier": "dev.giraycoskun.hubblarr",
+      "version": "0.2.4",
+      "versionDate": "2026-12-16T18:19:13Z",
+      "versionDescription": "Your self-hosted media stack\nA native SwiftUI client for a self-hosted Hubblarr gateway. Browse Sonarr and Radarr, manage downloads, approve Seerr requests, read integration health and receive local alerts without exposing upstream API keys to your phone.\n\nThis is an unsigned build for AltStore and SideStore. Sign in with your own Apple ID; no paid Apple Developer account is required.\n\nFeatures:\n• Dashboard with library health, service health, live download speed and upcoming releases\n• Search, filter, add, monitor, search and remove media\n• Release search and grab\n• qBittorrent and SABnzbd qu",
+      "lock": "0",
+      "downloadURL": "https://github.com/giraycoskun/hubblarr/releases/download/ios-v0.2.4/Hubblarr.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/giraycoskun/hubblarr/main/ios/altstore/icon-512.png",
+      "tintColor": "3DD6C0",
+      "size": "1218570"
     },
     {
       "name": "Husk",
@@ -1002,6 +1226,34 @@
       "size": "8553596"
     },
     {
+      "name": "Infinite Sudoku",
+      "type": "1",
+      "bundleIdentifier": "de.emilyh.infiniteSudoku",
+      "version": "1.2.0",
+      "versionDate": "2026-11-04",
+      "versionDescription": "Endless Sudoku puzzles, five difficulties\nInfinite Sudoku generates endless unique puzzles in five difficulty levels, entirely on device. Notes, undo and redo, hints, mistake and conflict highlighting, a timer with pause, and per-difficulty statistics — with Material 3 light and dark themes.",
+      "lock": "0",
+      "downloadURL": "https://git.emilyh.de/attachments/de1eae68-d4a6-400d-9170-7bfe63964adc",
+      "isLanZouCloud": "0",
+      "iconURL": "https://git.emilyh.de/Emily/AltStoreSource/raw/branch/main/icons/infinite-sudoku.png",
+      "tintColor": "8D50EA",
+      "size": "6966769"
+    },
+    {
+      "name": "Inkwell",
+      "type": "1",
+      "bundleIdentifier": "com.inkwell.inkwell",
+      "version": "0.0.11.27",
+      "versionDate": "2026-11-12",
+      "versionDescription": "Handwriting-first notebooks and PDFs\nInkwell is a handwriting-first note-taking app: pressure-sensitive ink, a highlighter that sits under your writing, shapes, a lasso for rearranging ink, typed text, imported PDFs and pictures, and a cover-and-folder library. Everything stays local — notes are plain JSON in the app's documents directory.",
+      "lock": "0",
+      "downloadURL": "https://git.emilyh.de/attachments/155f5926-402c-4e96-b850-b25fc63ceeb1",
+      "isLanZouCloud": "0",
+      "iconURL": "https://git.emilyh.de/Emily/AltStoreSource/raw/branch/main/icons/inkwell.png",
+      "tintColor": "413CBB",
+      "size": "8429456"
+    },
+    {
       "name": "IPA Watch",
       "type": "1",
       "bundleIdentifier": "org.ipawatch.app",
@@ -1070,6 +1322,20 @@
       "iconURL": "https://cdn.jsdelivr.net/gh/ztoooooo/sidestore@main/icons/alexsvitlov-itransmission.png",
       "tintColor": "0A84FF",
       "size": "3718662"
+    },
+    {
+      "name": "iWish",
+      "type": "1",
+      "bundleIdentifier": "com.decent.iWish",
+      "version": "0.2.3",
+      "versionDate": "2026-11-01T09:29:16Z",
+      "versionDescription": "Batteries-included Tcl/Tk with SDL2\nA real Tcl 8.6 interpreter and Tk 8.6 widget set on an iPad or iPhone, rendered through AndroWish's SdlTk (X11-on-SDL2) with AGG + FreeType — no WebView, no UIKit widget bridge. ~114 bundled packages (64 native arm64 dylibs incl. tkimg, tls, TclCurl, sqlite3, itcl, TkBLT, Tix, vectcl), a File > Demos menu, borg (device bridge) and ble (CoreBluetooth) shims, and a LightBlue-style BLE debugger.\n\nAlpha software — expect sharp edges. Not on the App Store (it's an interpreter that loads compiled extensions). See the project page for details.",
+      "lock": "0",
+      "downloadURL": "https://github.com/johnbuckman/iwish/releases/download/v0.2.3/iWish.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/johnbuckman/iwish/main/assets/iwish-icon-1024.png",
+      "tintColor": "1E6FB5",
+      "size": "27240296"
     },
     {
       "name": "i短剧",
@@ -1198,6 +1464,20 @@
       "size": "4772249"
     },
     {
+      "name": "LatentJam",
+      "type": "1",
+      "bundleIdentifier": "io.github.nikitasud.latentjam.kmp",
+      "version": "0.9.8",
+      "versionDate": "2026-12-10T20:15:25Z",
+      "versionDescription": "Local music player with an on-device recommender. No account, no network.\nLatentJam is a music player for the files on your phone that understands what your library sounds like. A small neural model runs on the device and listens to your tracks in the background, so SMART mode can queue the next song from your own collection. There is no account, no catalogue and no network permission: nothing about your listening leaves the phone.\n\n\nSMART queue: the next track picked from your library by sound, by its tags and by what a compact offline pack knows about 350,000 artists — their language, era an",
+      "lock": "0",
+      "downloadURL": "https://github.com/Nikita-sud/latentjam/releases/download/v0.9.8/LatentJam-v0.9.8-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/Nikita-sud/latentjam/main/fastlane/metadata/android/en-US/images/icon.png",
+      "tintColor": "8E24AA",
+      "size": "46345730"
+    },
+    {
       "name": "LBox",
       "type": "1",
       "bundleIdentifier": "Lolendor.LBox",
@@ -1282,6 +1562,20 @@
       "size": "643000"
     },
     {
+      "name": "lodesong",
+      "type": "1",
+      "bundleIdentifier": "engineer.findmalek.lodesong.ios",
+      "version": "2.1.0",
+      "versionDate": "2026-11-27T14:57:43Z",
+      "versionDescription": "your own music player\nA native iPhone app for your lodesong server. Your library on the phone, playlists kept downloaded, music keeps playing with the screen locked.",
+      "lock": "0",
+      "downloadURL": "https://github.com/FindMalek/lodesong/releases/download/v2.1.0/lodesong-ios.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/FindMalek/lodesong/main/apps/ios/altstore/icon.png",
+      "tintColor": "111111",
+      "size": "2446404"
+    },
+    {
       "name": "LSX4",
       "type": "1",
       "bundleIdentifier": "com.llayerlinux.LSX4RuntimeProbe",
@@ -1294,6 +1588,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LSX4/icon.webp",
       "tintColor": "C09050",
       "size": "77587720"
+    },
+    {
+      "name": "Luma Music",
+      "type": "1",
+      "bundleIdentifier": "com.kyumin.Music.Luma",
+      "version": "1.0",
+      "versionDate": "2026-12-18T04:00:00Z",
+      "versionDescription": "Your music, beautifully.\n\nLuma Music is a native, open-source player for the collection on your own server — Navidrome, OpenSubsonic, and supported Jellyfin libraries. It is built around the listening screen: TTML word-by-word lyrics with optional translation and an English-to-Korean pronunciation fallback, artwork that reacts to the music, and a player that keeps gapless albums intact.\n\n• Lyrics that move with the song — word-timed highlighting, adaptive scrolling, translation, and pronunciation where the data allows it.\n• Artwork that takes the stage — an audio-reactive Lyricify background b",
+      "lock": "0",
+      "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/dev-261227/Luma-1.0-261227.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/Luma/Assets.xcassets/AppIcon.appiconset/luma-icon-1024.png",
+      "tintColor": "007AFF",
+      "size": "15987902"
     },
     {
       "name": "Madeira",
@@ -1336,6 +1644,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ManicEMU/icon.webp",
       "tintColor": "F0F0A0",
       "size": "326348407"
+    },
+    {
+      "name": "MarcoMovie",
+      "type": "1",
+      "bundleIdentifier": "com.pilipala.marcoMovie",
+      "version": "0.8.16",
+      "versionDate": "2026-12-18",
+      "versionDescription": "影音娱乐 · 上游 Pilipala9919\n由 Pilipala 开发的多端自适应播放器（支持 Android 电视/手机/平板、Apple TV、HarmonyOS NEXT、iOS/iPadOS、Windows、macOS）。仅提供工具，不含影视资源；内容和配置由用户自行合法获取\n\n上游项目：https://github.com/Pilipala9919/MarcoMovie\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "lock": "0",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.16/MarcoMovie-0.8.16-ios-iphone-ipad-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/Pilipala9919.png?size=460",
+      "tintColor": "D043B2",
+      "size": "65462419"
     },
     {
       "name": "MD3Music",
@@ -1534,6 +1856,48 @@
       "size": "19358342"
     },
     {
+      "name": "Nekularity",
+      "type": "1",
+      "bundleIdentifier": "com.laincat.nekularity",
+      "version": "0.5.2-beta.1",
+      "versionDate": "2026-12-17",
+      "versionDescription": "漫画阅读与源管理\n基于 VeneraCat Core 的 iOS 漫画阅读客户端，支持漫画源、书架与阅读进度。未签名构建，需要使用侧载工具签名安装。\n\n项目主页：https://github.com/laincat/Nekularity",
+      "lock": "0",
+      "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.2-beta.1/Nekularity.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laincat/Nekularity/v0.5.2-beta.1/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "6D5DF6",
+      "size": "27353525"
+    },
+    {
+      "name": "Nobuyomi",
+      "type": "1",
+      "bundleIdentifier": "Na.Shojoian.Nobu",
+      "version": "0.8.2",
+      "versionDate": "2026-12-18T08:15:30Z",
+      "versionDescription": "Anime, manga and novels in one app.\nAnime, manga and novels in one native iOS app, with the extensions you add. Nobuyomi comes with no extensions, no repositories and no content: you add the repositories you choose, in the formats Mihon and Aniyomi use or in JavaScript and TypeScript formats, or put your own files on the device.",
+      "lock": "0",
+      "downloadURL": "https://github.com/Shojoian/Nobu/releases/download/v0.8.2/Nobuyomi-0.8.2-45-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/Shojoian/Nobu/main/Nobuyomi/Assets.xcassets/AppIcon.appiconset/app.png",
+      "tintColor": "0E6EBD",
+      "size": "126311455"
+    },
+    {
+      "name": "NOOP",
+      "type": "1",
+      "bundleIdentifier": "com.noopapp.noop",
+      "version": "12.0.0",
+      "versionDate": "2026-10-04",
+      "versionDescription": "Read your own WHOOP strap, fully offline.\nNOOP talks to a WHOOP 4.0 / 5.0 / MG strap you own directly over Bluetooth — no WHOOP app, no subscription, no cloud. Live heart rate, history sync, and NOOP's own Charge / Effort / Rest scores, all computed on-device and stored only on your iPhone.\n\nIndependent and experimental; not affiliated with WHOOP. Source: https://github.com/ryanbr/noop",
+      "lock": "0",
+      "downloadURL": "https://github.com/ryanbr/noop/releases/download/v12.0.0/NOOP-ios-unsigned-v12.0.0.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/ryanbr/noop/raw/main/Strand/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png",
+      "tintColor": "44E2B0",
+      "size": "21936724"
+    },
+    {
       "name": "Novella",
       "type": "1",
       "bundleIdentifier": "sh.celia.novella",
@@ -1576,6 +1940,20 @@
       "size": "69936384"
     },
     {
+      "name": "Nuvio Z",
+      "type": "1",
+      "bundleIdentifier": "com.nuvio.app.z",
+      "version": "0.6.2-z5",
+      "versionDate": "2026-11-27T20:02:28Z",
+      "versionDescription": "Stream without boundaries — Watch Together, Debrid, and native playback.\nNuvio Z is a free, open-source media app for your phone, desktop, and TV.\n\nBring your own sources. Nuvio Z turns them into a library with synchronized Watch Together, multi-provider Debrid support, artwork, ratings, subtitles, and your place saved on every screen.",
+      "lock": "0",
+      "downloadURL": "https://github.com/Zokaper/nuvio-z/releases/download/0.6.2-z5%2B134/Nuvio-Z-iOS-0.6.2-z5-133-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/Zokaper/nuvio-z/main/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png",
+      "tintColor": "1E88E5",
+      "size": "80013333"
+    },
+    {
       "name": "Odysseus",
       "type": "1",
       "bundleIdentifier": "com.mirazbakis.Odysseus",
@@ -1604,6 +1982,20 @@
       "size": "88173533"
     },
     {
+      "name": "One",
+      "type": "1",
+      "bundleIdentifier": "com.ios151.one",
+      "version": "2.2.0",
+      "versionDate": "2026-12-15",
+      "versionDescription": "ONE·一个 原生 iOS 客户端\nONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 15+）。图文、影视点播、阅读、电台、写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。未签名安装包来自开发者发布站，需自行签名安装。\n\n项目主页：https://yu9191.pages.dev/",
+      "lock": "0",
+      "downloadURL": "https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://yu9191.pages.dev/icon.png",
+      "tintColor": "007AFF",
+      "size": "1895655"
+    },
+    {
       "name": "Open Screen Sharing",
       "type": "1",
       "bundleIdentifier": "io.nekohasekai.screensharing",
@@ -1616,6 +2008,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenScreenSharing/icon.webp",
       "tintColor": "39464D",
       "size": "12223656"
+    },
+    {
+      "name": "OpenHoop",
+      "type": "1",
+      "bundleIdentifier": "app.openhoop.mobile",
+      "version": "0.5.2",
+      "versionDate": "2026-12-16T00:56:07Z",
+      "versionDescription": "Sleep, HRV, readiness and load from your band.\nOpenHoop reads your own WHOOP 5.0 / MG band on your own phone. Sleep, HRV, readiness and load are worked out on the device. No account, no server, no subscription.",
+      "lock": "0",
+      "downloadURL": "https://github.com/DarioDML/OpenHoop/releases/download/v0.5.2/OpenHoop-ios-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://dariodml.github.io/OpenHoop/icon.png",
+      "tintColor": "3557B7",
+      "size": "16233226"
     },
     {
       "name": "OpenParsec",
@@ -1672,6 +2078,20 @@
       "iconURL": "https://github.com/Paperback-iOS.png",
       "tintColor": "FF9F0A",
       "size": "13597210"
+    },
+    {
+      "name": "PeonPad",
+      "type": "1",
+      "bundleIdentifier": "org.peonpad.ios",
+      "version": "0.1.0",
+      "versionDate": "2026-08-18T17:13:19Z",
+      "versionDescription": "Warcraft II through Stratagus on iPad\nWarcraft II on iPad through Stratagus and Wargus, with Metal-backed rendering and touch gestures for classic real-time strategy controls. iPad only.\n\nRequires a complete data.Wargus folder extracted from your own Warcraft II copy on a computer. Copy it to PeonPad's Documents folder through Files or Finder. Game data is not included, and this developer preview has no in-app content importer.\n\nSetup and support: https://github.com/chrissotraidis/peonpad#readme",
+      "lock": "0",
+      "downloadURL": "https://github.com/chrissotraidis/peonpad/releases/download/v0.1.0-preview.1/PeonPad-0.1.0-preview.1-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/chrissotraidis/peonpad/ca8bceccaa178eb8d4d8308067d3bbcc038df197/platform/apple/ios/PeonPadAssets.xcassets/AppIcon.appiconset/PeonPadIcon.png",
+      "tintColor": "1F6F78",
+      "size": "3446924"
     },
     {
       "name": "Photos Backup",
@@ -1926,6 +2346,34 @@
       "size": "4777720"
     },
     {
+      "name": "Quill",
+      "type": "1",
+      "bundleIdentifier": "dev.madebynuz.dev.feather",
+      "version": "1.4.0",
+      "versionDate": "2026-12-14T16:19:42Z",
+      "versionDescription": "On-device signing with in-app updates\nA fork of Feather that signs and installs apps on your iPhone or iPad with your own developer certificate. It adds in-app updates, a customizable tab bar, Backup & Transfer, GitHub sources, certificate expiry and revocation alerts, and live signing progress.",
+      "lock": "0",
+      "downloadURL": "https://github.com/NuzProjects/Quill/releases/download/v1.4.0/Quill.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/NuzProjects/Quill/main/Quill/Resources/Assets.xcassets/AppIcon.appiconset/quill.png",
+      "tintColor": "848ef9",
+      "size": "14599442"
+    },
+    {
+      "name": "RAtouch",
+      "type": "1",
+      "bundleIdentifier": "com.chrissotraidis.ratouch",
+      "version": "0.1.0",
+      "versionDate": "2026-08-08T11:38:51Z",
+      "versionDescription": "Red Alert with a touch-first control system for iPad\nThe original Red Alert simulation from its GPL source release, with a touch-first control system designed for iPad. The package also declares iPhone, which is less tested.\n\nRequires compatible Red Alert data that you supply. No game data is included.\n\nSetup and support: https://github.com/chrissotraidis/ratouch#readme",
+      "lock": "0",
+      "downloadURL": "https://github.com/chrissotraidis/ratouch/releases/download/v0.1.0/RAtouch-v0.1.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/chrissotraidis/ratouch/8ecbc1890ee7ed2c05fb7897062b375b35ff0451/apple/ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "B3261E",
+      "size": "2596604"
+    },
+    {
       "name": "Ready",
       "type": "1",
       "bundleIdentifier": "at.spiderlab.c64",
@@ -1952,6 +2400,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/icon.webp",
       "tintColor": "1D8BFF",
       "size": "242034478"
+    },
+    {
+      "name": "ReelFlow",
+      "type": "1",
+      "bundleIdentifier": "com.reelflow.app",
+      "version": "5.2.3",
+      "versionDate": "2026-12-18",
+      "versionDescription": "影音娱乐 · 上游 Darklessing\nreelflow player\n\n上游项目：https://github.com/Darklessing/ReelFlow\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "lock": "0",
+      "downloadURL": "https://github.com/Darklessing/ReelFlow/releases/download/v5.2.3%2B261218/ReelFlow-v5.2.3%2B261218-ios-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/Darklessing.png?size=460",
+      "tintColor": "32D2CD",
+      "size": "79680285"
     },
     {
       "name": "RepoPocket",
@@ -2220,6 +2682,20 @@
       "size": "31996317"
     },
     {
+      "name": "Skate 3",
+      "type": "1",
+      "bundleIdentifier": "com.skate3recomp.skate3",
+      "version": "2.7.1",
+      "versionDate": "2026-09-24",
+      "versionDescription": "Locked 60fps. Bring your own copy of the game.\nA static recompilation of Skate 3 for iOS, rendering through Vulkan on MoltenVK. Runs at a locked 60fps on an iPhone 13 mini (A15): median frame 16.7ms, 95th percentile 16.8-17.8ms.\n\nYOU MUST SUPPLY THE GAME. This app contains no game content and will not start without it.\n\nAFTER INSTALLING:\n1. Connect your iPhone to a computer and open Finder > your iPhone > Files > Skate 3 (on Windows, iTunes > File Sharing).\n2. Drop in a 'game' folder containing your own disc files. That is about 6GB, so allow a few minutes.\n3. Add Title Update 3, the free upda",
+      "lock": "0",
+      "downloadURL": "https://github.com/andrewnakas/skate3-ios-setup/releases/download/v2.7.1/skate3.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "",
+      "tintColor": "1F1F1F",
+      "size": "33581505"
+    },
+    {
       "name": "Sphere",
       "type": "1",
       "bundleIdentifier": "dev.gholts.Sphere",
@@ -2332,6 +2808,20 @@
       "size": "88270094"
     },
     {
+      "name": "STS2 Mobile",
+      "type": "1",
+      "bundleIdentifier": "io.github.mikemikerson.sts2mobile",
+      "version": "1.5.0",
+      "versionDate": "2026-12-11",
+      "versionDescription": "Play your Steam copy of Slay the Spire 2 on iPhone\nAn unofficial iPhone launcher for Slay the Spire 2. It holds none of the game: sign in to Steam with an account that owns the game, and the app downloads it from Steam and prepares it on the phone. Unofficial, not made or endorsed by Mega Crit.",
+      "lock": "0",
+      "downloadURL": "https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.5.0/STS2Mobile-1.5.0.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.5.0/icon.png",
+      "tintColor": "0A84FF",
+      "size": "130571364"
+    },
+    {
       "name": "SUMEE! Lite",
       "type": "1",
       "bundleIdentifier": "GetzemaniCruz.sumee.lite",
@@ -2372,6 +2862,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/icon.webp",
       "tintColor": "455A64",
       "size": "65666672"
+    },
+    {
+      "name": "TakoPlay",
+      "type": "1",
+      "bundleIdentifier": "com.kaungsatthein.takoplay",
+      "version": "1.9.1",
+      "versionDate": "2026-11-15T03:21:00Z",
+      "versionDescription": "Anime catalogue and watchlist\nBrowse anime and movies, save titles, track episode progress, and resume where you left off.",
+      "lock": "0",
+      "downloadURL": "https://github.com/kaungsatthe1n/Tako-Play/releases/download/v1.9.1/TakoPlay-release.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/kaungsatthe1n/Tako-Play/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/180.png",
+      "tintColor": "7867F7",
+      "size": "11021709"
     },
     {
       "name": "TDrive",
@@ -2444,6 +2948,48 @@
       "size": "4517062"
     },
     {
+      "name": "Universal Gaming",
+      "type": "1",
+      "bundleIdentifier": "de.emilyh.universalGaming",
+      "version": "2.13.4",
+      "versionDate": "2026-11-17",
+      "versionDescription": "Sudoku, Mahjong, Solitaire, Chess & Minesweeper\nUniversal Gaming bundles five offline games in one app: Sudoku, Mahjong, Solitaire, Chess and Minesweeper. Everything works without an account; an optional account syncs unfinished games between your devices.",
+      "lock": "0",
+      "downloadURL": "https://git.emilyh.de/attachments/76e7ef36-4bc5-4486-841e-897f3bb20273",
+      "isLanZouCloud": "0",
+      "iconURL": "https://git.emilyh.de/Emily/AltStoreSource/raw/branch/main/icons/universal-gaming.png",
+      "tintColor": "2A7FAF",
+      "size": "9200606"
+    },
+    {
+      "name": "Untis+",
+      "type": "1",
+      "bundleIdentifier": "com.ninocss.untisplus",
+      "version": "5.6.3",
+      "versionDate": "2026-11-07",
+      "versionDescription": "A privacy-first companion app for WebUntis\nUntis+ is a privacy-first companion app for WebUntis. It provides features such as timetable management, homework tracking, and notifications to help students stay organized.",
+      "lock": "0",
+      "downloadURL": "https://github.com/ninocss/UntisPlus/releases/download/v5.7.0/UntisPlus-v5.7.0.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/ninocss/UntisPlus/refs/heads/main/assets/icon.png",
+      "tintColor": "4A90D9",
+      "size": "55602896"
+    },
+    {
+      "name": "Untis+ Nightly",
+      "type": "1",
+      "bundleIdentifier": "com.ninocss.untisplus.Nightly",
+      "version": "5.4.2-nightly.2026-09-18",
+      "versionDate": "2026-09-18",
+      "versionDescription": "A privacy-first companion app for WebUntis\nUntis+ is a privacy-first companion app for WebUntis. It provides features such as timetable management, homework tracking, and notifications to help students stay organized.",
+      "lock": "0",
+      "downloadURL": "https://github.com/ninocss/UntisPlus/releases/download/nightly-2026-09-18/UntisPlus-nightly-2026-09-18.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/ninocss/UntisPlus/refs/heads/main/assets/icon.png",
+      "tintColor": "1E4670",
+      "size": "53329001"
+    },
+    {
       "name": "UTM",
       "type": "1",
       "bundleIdentifier": "com.utmapp.UTM",
@@ -2486,6 +3032,34 @@
       "size": "28187923"
     },
     {
+      "name": "Venera Prime",
+      "type": "1",
+      "bundleIdentifier": "com.github.wgh136.venera.prime",
+      "version": "2.8.5",
+      "versionDate": "2026-12-13",
+      "versionDescription": "次世代多图源漫画阅读器\n原版 Venera 的次世代重写版，Flutter + Rust 构建。支持本地漫画与网络图源阅读、用 JavaScript 编写自定义漫画源、收藏管理、下载、评论与标签查看；中文标签翻译来自 EhTagTranslation 项目。\n\n注意：本源里收录了 4 个 Venera 系阅读器（VeneraX、Venera Prime、VeneraNext、Venera-SSR）。它们是各自独立的应用，Bundle ID 各不相同，可以同时安装；但功能高度重叠，一般按需选一个。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/venera-app/venera-prime",
+      "lock": "0",
+      "downloadURL": "https://github.com/venera-app/venera-prime/releases/download/v2.8.5/venera-prime-ios-2.8.5%2B285.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/venera-app/venera-prime/v2.8.5/assets/app_icon.png",
+      "tintColor": "0784FC",
+      "size": "16769594"
+    },
+    {
+      "name": "Venera-SSR",
+      "type": "1",
+      "bundleIdentifier": "com.github.kiastr.venera-ssr",
+      "version": "2.1.5",
+      "versionDate": "2026-08-01",
+      "versionDescription": "带 AI 上色 / 超分 / OCR 翻译的漫画阅读器\n改版漫画阅读器，支持多种漫画源。特色是全部在本地运行的三类增强：阅读时实时做黑白漫画 AI 上色、Anime4K 超分辨率（含 Real-ESRGAN 推理模型 V4 版）、以及图片内嵌文字的 OCR 翻译（谷歌免费 API / 大模型 API / 下载翻译模型三种模式）。\n\n注意：本源里收录了 4 个 Venera 系阅读器（VeneraX、Venera Prime、VeneraNext、Venera-SSR）。它们是各自独立的应用，Bundle ID 各不相同，可以同时安装；但功能高度重叠，一般按需选一个。\n\n注意：这里取的是标准版 iOS 包。上游的「翻译版」（内置 OCR 等模型）只提供了 Android 包，iOS 侧需要的模型文件要另外到上游的模型发布（tag 为 model、translation-models）下载。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/Kiastr/Venera-SSR",
+      "lock": "0",
+      "downloadURL": "https://github.com/Kiastr/Venera-SSR/releases/download/v2.1.5/Venera-SSR-v2.1.5-ios.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/Kiastr/Venera-SSR/v2.1.5/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
+      "tintColor": "C4BA12",
+      "size": "15740079"
+    },
+    {
       "name": "VeneraNext",
       "type": "1",
       "bundleIdentifier": "com.github.cyrilpeng.veneranext",
@@ -2498,6 +3072,20 @@
       "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/icon.webp",
       "tintColor": "2090E0",
       "size": "22140462"
+    },
+    {
+      "name": "VeneraX",
+      "type": "1",
+      "bundleIdentifier": "io.github.kyosee.venera",
+      "version": "3.0.6",
+      "versionDate": "2026-12-18",
+      "versionDescription": "多图源漫画阅读器\n原版 Venera 的个人维护增强分支，支持通过插件接入多种漫画图源，提供本地收藏、阅读进度同步等能力。\n\n注意：本源里收录了 4 个 Venera 系阅读器（VeneraX、Venera Prime、VeneraNext、Venera-SSR）。它们是各自独立的应用，Bundle ID 各不相同，可以同时安装；但功能高度重叠，一般按需选一个。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/Kyosee/VeneraX",
+      "lock": "0",
+      "downloadURL": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.6/VeneraX-ios-3.0.6%2B272.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/Kyosee/VeneraX/v3.0.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "tintColor": "4A8FE7",
+      "size": "41394628"
     },
     {
       "name": "Vessel",
