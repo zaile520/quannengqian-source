@@ -1,6 +1,6 @@
 # 开源 IPA 合集（全能签版）
 
-全能签软件源，共 234 个免费开源 iOS 应用（2026-12-18 更新，原 99 个扩到 234 个）。
+全能签软件源，共 561 个免费开源 iOS 应用（2026-12-18 更新，234 个扩到 561 个，简介全部汉化）。
 
 添加链接（全能签 → 资源 → 软件源 → 右上角 + → 粘贴）：
 
@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/zaile520/quannengqian-source/main/altgallery-q
 
 聚合以下正规开源源，转换成全能签扁平格式，按包名去重：
 
-- AltGallery（bebound/AltGallery）
+- AltGallery（bebound/AltGallery）、AltMaker（RipeStore/altmaker，本轮新增主要来源）
 - ztoooooo/sidestore 聚合源（下载链接已去掉 gh-proxy 加速前缀，直连 GitHub）
 - KB01111/Sideload-Sources
 - SideStore 社区源（SideStore/Community-Source）
