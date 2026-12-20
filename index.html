@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>滁州五七翻麻将 · 联网版</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#0b3d2e;color:#fff;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  body{background:radial-gradient(ellipse at 50% 40%,#14634a 0%,#0b3d2e 55%,#062a1f 100%);min-height:100dvh}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;padding:9px 14px;font-size:15px;background:#f5c542;color:#4a3200;font-weight:700}
+  button:disabled{opacity:.45;cursor:default}
+  button.ghost{background:rgba(255,255,255,.14);color:#fff;font-weight:400}
+  button.danger{background:#d64541;color:#fff}
+  input{font-family:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ffffff55;background:#ffffffee;color:#222;width:100%}
+  header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(0,0,0,.25)}
+  header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden}
+  header .tog{padding:6px 10px;font-size:13px}
+  #lobby{max-width:520px;margin:14px auto;padding:16px;background:rgba(0,0,0,.32);border-radius:16px}
+  #lobby h2{margin:2px 0 10px;font-size:19px}
+  #lobby .row{display:flex;gap:8px;margin:10px 0}
+  #lobby .row button{flex:1}
+  #lobby p{font-size:13px;line-height:1.6;color:#d8f3e6;margin:8px 0}
+  #inviteBox{display:none;margin:10px 0}
+  #inviteBox input{font-size:13px}
+  #status{font-size:13px;color:#ffe9a8;min-height:20px;line-height:1.5}
+  #seatList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;font-size:14px}
+  #seatList div{background:rgba(255,255,255,.1);border-radius:8px;padding:7px 10px}
+  #table{display:none;max-width:760px;margin:0 auto;padding:6px 6px 10px}
+  .opp{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:64px}
+  .badge{background:rgba(0,0,0,.45);border:2px solid transparent;border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+  .badge.turn{border-color:#f5c542;box-shadow:0 0 10px #f5c54288}
+  .badge .dealer{background:#d64541;border-radius:50%;padding:1px 5px;font-size:11px;margin-left:4px}
+  .badge .score{color:#ffe9a8;margin-left:6px}
+  .backs{display:flex;gap:1px;justify-content:center}
+  .mid{display:grid;grid-template-columns:76px 1fr 76px;gap:4px;align-items:start}
+  .side{min-height:150px}
+  .side .backs{flex-direction:column;align-items:center}
+  .pool{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:flex-start;min-height:34px;padding:2px}
+  #center{text-align:center;background:rgba(0,0,0,.28);border-radius:14px;padding:8px 6px;min-height:150px}
+  #centerInfo{font-size:13px;color:#d8f3e6;line-height:1.7}
+  #lastDiscard{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;font-size:14px}
+  #log{font-size:12px;color:#bfe6d4;text-align:left;max-height:64px;overflow:hidden;line-height:1.6}
+  #myBar{display:flex;align-items:center;gap:8px;margin:6px 2px;flex-wrap:wrap}
+  #myMelds{display:flex;gap:6px;margin-left:auto}
+  .meldGroup{display:flex;gap:1px;background:rgba(0,0,0,.25);padding:3px;border-radius:8px}
+  #hand{display:flex;gap:2px;justify-content:center;padding:14px 2px 4px;flex-wrap:nowrap}
+  #actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 2px;min-height:52px}
+  #actions button{font-size:16px;padding:11px 20px}
+  #actions button.hu{background:#d64541;color:#fff;font-size:19px;box-shadow:0 0 14px #d64541aa}
+  #hint{text-align:center;font-size:13px;color:#ffe9a8;min-height:18px}
+  /* 真牌牌面 */
+  .tile{position:relative;background:linear-gradient(160deg,#fffdf4,#f3ecd9 70%,#e7dcc0);border-radius:5px;
+    box-shadow:inset 0 0 0 1px #cbbf9e,2px 3px 0 #1e7a4c,3px 4px 5px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#222;flex:none;user-select:none}
+  .tile.back{background:repeating-linear-gradient(45deg,#1e8a57 0 5px,#177245 5px 10px);box-shadow:inset 0 0 0 2px #0d5c36,2px 3px 0 #0d5c36}
+  .tile.mini{width:19px;height:26px;font-size:11px;border-radius:3px;box-shadow:inset 0 0 0 1px #cbbf9e,1px 2px 0 #1e7a4c}
+  .tile.back.mini{width:15px;height:21px}
+  .tile.mid2{width:30px;height:42px;font-size:16px}
+  .tile.big{width:44px;height:62px;font-size:22px}
+  #hand .tile{flex:1 1 0;max-width:46px;aspect-ratio:.72;height:auto;font-size:clamp(13px,4.6vw,22px);transition:transform .12s}
+  #hand .tile.sel{transform:translateY(-13px);outline:3px solid #f5c542}
+  #hand .tile.drawn{margin-left:8px}
+  .tile .wanNum{color:#1a1a1a;font-weight:700;line-height:1.05;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+  .tile .wanChar{color:#c0272d;font-weight:900;line-height:1.05;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+  .tile .honor{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:900;line-height:1}
+  .tile .honor.wind{color:#1a1a1a}.tile .honor.zhong{color:#c0272d}.tile .honor.fa{color:#1e7a4c}
+  .tile .bai{width:62%;height:72%;border:3px solid #2456a6;border-radius:4px}
+  .tile.mini .bai{border-width:2px}
+  .dots{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;width:82%;height:82%;align-items:center;justify-items:center}
+  .dot{width:78%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;position:relative}
+  .dot::after{content:"";position:absolute;inset:28%;border-radius:50%;background:currentColor}
+  .tile.mini .dot{border-width:1px}
+  .sticks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;width:78%;height:84%;align-items:center;justify-items:center}
+  .stick{width:34%;height:88%;background:linear-gradient(#2e9e5b,#1e7a4c);border-radius:3px;position:relative}
+  .stick::after{content:"";position:absolute;left:0;right:0;top:46%;height:2px;background:#e9f5ec}
+  .tile svg.bird{width:88%;height:88%}
+  #announce{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:30}
+  #announce span{font-size:76px;font-weight:900;color:#f5c542;text-shadow:0 4px 0 #8a5a00,0 8px 24px rgba(0,0,0,.6);
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  #settlement{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+  #settlement .card{background:#fffdf4;color:#222;border-radius:18px;max-width:480px;width:100%;padding:18px;max-height:92dvh;overflow:auto}
+  #settlement h2{margin:0 0 8px;font-size:21px}
+  #settlement table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+  #settlement td{padding:5px 4px;border-bottom:1px solid #eee3c8}
+  #settlement td:last-child{text-align:right;font-weight:700}
+  .winHand{display:flex;gap:2px;flex-wrap:wrap;margin:8px 0}
+  .pos{color:#1e7a4c}.neg{color:#c0272d}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;
+    padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:40;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>🀄 滁州五七翻麻将</h1>
+  <button class="tog ghost" id="musicBtn">🎵 音乐开</button>
+  <button class="tog ghost" id="voiceBtn">🔊 报牌开</button>
+</header>
+
+<section id="lobby">
+  <h2>联网开房 / 加入朋友的房</h2>
+  <input id="nickname" placeholder="你的昵称（必填）" maxlength="12">
+  <div class="row">
+    <button id="createBtn">创建房间</button>
+    <button id="joinBtn">加入房间</button>
+  </div>
+  <input id="roomInput" placeholder="房间码（朋友发你的，或直接点邀请链接）" maxlength="16" style="text-transform:uppercase">
+  <div id="inviteBox">
+    <p>把邀请链接发给朋友，朋友打开填昵称就能进：</p>
+    <input id="inviteLink" readonly>
+    <div class="row"><button id="copyBtn">复制邀请链接</button></div>
+  </div>
+  <div id="seatList"></div>
+  <div class="row">
+    <button id="startBtn" disabled>开始牌局</button>
+    <button id="soloBtn" class="ghost">单机跟电脑打</button>
+  </div>
+  <div id="status"></div>
+  <p>规则：136张带风字，不能吃、只能自摸胡（明杠/补杠可抢杠），牌型满3番才能胡、一般7番封顶、清类30番加底。空位电脑顶替，真人随时加入接替电脑，离开自动托管。</p>
+  <p id="netNote"></p>
+</section>
+
+<main id="table">
+  <div class="opp" id="oppTop"></div>
+  <div class="mid">
+    <div class="opp side" id="oppLeft"></div>
+    <div id="center">
+      <div id="centerInfo"></div>
+      <div id="lastDiscard"></div>
+      <div id="log"></div>
+    </div>
+    <div class="opp side" id="oppRight"></div>
+  </div>
+  <div class="pool" id="myPool"></div>
+  <div id="myBar"></div>
+  <div id="hand"></div>
+  <div id="hint"></div>
+  <div id="actions"></div>
+</main>
+
+<div id="announce"><span></span></div>
+<div id="settlement"><div class="card" id="settlementCard"></div></div>
+<div id="toast"></div>
+
+<script>/* 滁州五七翻麻将引擎：静态版（MQTT 房主权威）与 Cloudflare Worker 版共用同一份代码。
+   牌型编码：0-8 万1-9，9-17 条1-9，18-26 筒1-9，27-30 东南西北，31中 32發 33白。共136张。
+   规则：不能吃，只能自摸胡（明杠/补杠可抢杠胡），七对不算胡，单吊不计番，
+   牌型番（不含自摸1番）满3番才能胡，一般牌型7番封顶，清类30番加底叠加不封顶。 */
+'use strict';
+const MJ = (() => {
+  const SUIT_NAMES = ['万', '条', '筒'];
+  const NUM_CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  const HONOR_NAMES = ['东', '南', '西', '北', '中', '發', '白'];
+  const WIND_NAMES = ['东', '南', '西', '北'];
+
+  const suitOf = t => (t < 27 ? Math.floor(t / 9) : 3);
+  const rankOf = t => (t < 27 ? (t % 9) + 1 : 0);
+  const isHonor = t => t >= 27;
+  const isTerminal = t => t < 27 && (rankOf(t) === 1 || rankOf(t) === 9);
+  const tileName = t => {
+    if (t === 9) return '幺鸡';
+    if (t < 27) return NUM_CN[rankOf(t) - 1] + SUIT_NAMES[suitOf(t)];
+    if (t <= 30) return HONOR_NAMES[t - 27] + '风';
+    if (t === 31) return '红中';
+    if (t === 32) return '發财';
+    return '白板';
+  };
+  const tileShort = t => (t < 27 ? rankOf(t) + SUIT_NAMES[suitOf(t)] : HONOR_NAMES[t - 27]);
+
+  /* 记牌法：234m=二三四万 234s=条 234p=筒 1234567z=东南西北中發白 */
+  function parseTiles(str) {
+    const out = []; let digits = '';
+    for (const ch of String(str).replace(/\s/g, '')) {
+      if (ch >= '0' && ch <= '9') { digits += ch; continue; }
+      const base = { m: 0, s: 9, p: 18 }[ch];
+      for (const d of digits) {
+        const n = +d;
+        if (ch === 'z') out.push(26 + n);
+        else out.push(base + n - 1);
+      }
+      digits = '';
+    }
+    return out;
+  }
+  const countsOf = tiles => { const c = new Array(34).fill(0); for (const t of tiles) c[t]++; return c; };
+  const sortTiles = tiles => tiles.slice().sort((a, b) => a - b);
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function buildWall(rng) {
+    const wall = [];
+    for (let t = 0; t < 34; t++) for (let i = 0; i < 4; i++) wall.push(t);
+    const rand = rng || Math.random;
+    for (let i = wall.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [wall[i], wall[j]] = [wall[j], wall[i]]; }
+    return wall;
+  }
+
+  /* ---------- 胡牌分解：4面子+1将，七对不算 ---------- */
+  function decompose(counts, meldsNeeded) {
+    const results = [];
+    const c = counts.slice();
+    function rec(melds) {
+      if (melds.length === meldsNeeded) {
+        const rest = [];
+        for (let t = 0; t < 34; t++) for (let i = 0; i < c[t]; i++) rest.push(t);
+        if (rest.length === 2 && rest[0] === rest[1]) results.push({ pair: rest[0], melds: melds.slice() });
+        return;
+      }
+      let t = 0; while (t < 34 && c[t] === 0) t++;
+      if (t >= 34) return;
+      if (c[t] >= 3) { c[t] -= 3; melds.push({ kind: 'trip', tile: t }); rec(melds); melds.pop(); c[t] += 3; }
+      if (t < 27 && rankOf(t) <= 7 && c[t + 1] > 0 && c[t + 2] > 0) {
+        c[t]--; c[t + 1]--; c[t + 2]--;
+        melds.push({ kind: 'seq', tile: t }); rec(melds); melds.pop();
+        c[t]++; c[t + 1]++; c[t + 2]++;
+      }
+    }
+    // 将牌先拆，避免把将拆进面子后漏解
+    for (let p = 0; p < 34; p++) {
+      if (c[p] >= 2) {
+        c[p] -= 2;
+        const before = results.length;
+        (function rec2(melds) {
+          if (melds.length === meldsNeeded) {
+            if (c.every(x => x === 0)) results.push({ pair: p, melds: melds.slice() });
+            return;
+          }
+          let t = 0; while (t < 34 && c[t] === 0) t++;
+          if (t >= 34) return;
+          if (c[t] >= 3) { c[t] -= 3; melds.push({ kind: 'trip', tile: t }); rec2(melds); melds.pop(); c[t] += 3; }
+          if (t < 27 && rankOf(t) <= 7 && c[t + 1] > 0 && c[t + 2] > 0) {
+            c[t]--; c[t + 1]--; c[t + 2]--;
+            melds.push({ kind: 'seq', tile: t }); rec2(melds); melds.pop();
+            c[t]++; c[t + 1]++; c[t + 2]++;
+          }
+        })([]);
+        void before;
+        c[p] += 2;
+      }
+    }
+    void rec;
+    // 去重
+    const seen = new Set(), uniq = [];
+    for (const r of results) {
+      const key = r.pair + '|' + r.melds.map(m => m.kind + m.tile).sort().join(',');
+      if (!seen.has(key)) { seen.add(key); uniq.push(r); }
+    }
+    return uniq;
+  }
+  const isWinning = (hand, meldCount) => decompose(countsOf(hand), 4 - (meldCount || 0)).length > 0;
+
+  /* ---------- 向听数（标准型，不含七对） ---------- */
+  const shantenCache = new Map();
+  function shanten(hand, meldCount) {
+    const need = 4 - (meldCount || 0);
+    const cacheKey = need + '|' + countsOf(hand).join(',');
+    if (shantenCache.has(cacheKey)) return shantenCache.get(cacheKey);
+    const c = countsOf(hand);
+    let best = 8;
+    const seen = new Set();
+    function rec(melds, taatsu, pair) {
+      if (best === -1) return;
+      let t = 0; while (t < 34 && c[t] === 0) t++;
+      if (t >= 34) {
+        const tt = Math.min(taatsu, Math.max(0, need - melds));
+        const s2 = 2 * (need - melds) - tt - (pair ? 1 : 0);
+        if (s2 < best) best = s2;
+        return;
+      }
+      if (melds > need || melds + taatsu > need + 1) return;
+      const key = c.join('') + '|' + melds + taatsu + (pair ? 1 : 0);
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (c[t] >= 3) { c[t] -= 3; rec(melds + 1, taatsu, pair); c[t] += 3; }
+      if (t < 27 && rankOf(t) <= 7 && c[t + 1] > 0 && c[t + 2] > 0) {
+        c[t]--; c[t + 1]--; c[t + 2]--; rec(melds + 1, taatsu, pair); c[t]++; c[t + 1]++; c[t + 2]++;
+      }
+      if (!pair && c[t] >= 2) { c[t] -= 2; rec(melds, taatsu, true); c[t] += 2; }
+      if (c[t] >= 2 && melds + taatsu < need) { c[t] -= 2; rec(melds, taatsu + 1, pair); c[t] += 2; }
+      if (t < 27 && rankOf(t) <= 8 && c[t + 1] > 0 && melds + taatsu < need) { c[t]--; c[t + 1]--; rec(melds, taatsu + 1, pair); c[t]++; c[t + 1]++; }
+      if (t < 27 && rankOf(t) <= 7 && c[t + 2] > 0 && melds + taatsu < need) { c[t]--; c[t + 2]--; rec(melds, taatsu + 1, pair); c[t]++; c[t + 2]++; }
+      c[t]--; rec(melds, taatsu, pair); c[t]++;
+    }
+    rec(0, 0, false);
+    if (shantenCache.size > 20000) shantenCache.clear();
+    shantenCache.set(cacheKey, best);
+    return best;
+  }
+
+  /* ---------- 算番 ----------
+     hand: 暗牌（含胡的那张）；melds: [{type:'pong'|'kong'|'ankong'|'jiagang',tile}]
+     ctx: {selfDraw, kongDraw(杠后花), robKong, haidi, tianhu, dihu, seatWind(0-3), roundWind(0-3)}
+     返回 {winning, eligible, items:[{name,fan}], rawTotal,total,capped,isQing,fanWithoutSelf} */
+  function evaluate(hand, melds, ctx) {
+    melds = melds || []; ctx = ctx || {};
+    const decomps = decompose(countsOf(hand), 4 - melds.length);
+    if (!decomps.length) return { winning: false, eligible: false, items: [], rawTotal: 0, total: 0, capped: false, isQing: false, fanWithoutSelf: 0 };
+    const allTiles = hand.slice();
+    for (const m of melds) { const n = m.type === 'pong' ? 3 : 4; for (let i = 0; i < n; i++) allTiles.push(m.tile); }
+    const counts = countsOf(allTiles);
+    const suitsPresent = [0, 1, 2].filter(s => allTiles.some(t => suitOf(t) === s));
+    const hasHonor = allTiles.some(isHonor);
+    const missingSuit = suitsPresent.length < 3 && suitsPresent.length >= 1;
+
+    // 与分解无关的番
+    const baseItems = [];
+    const qingNames = [];
+    if (suitsPresent.length === 1 && !hasHonor) qingNames.push('清一色');
+    if (!suitsPresent.length && hasHonor) qingNames.push('字一色');
+    if (allTiles.every(t => isTerminal(t))) qingNames.push('全幺九');
+    // 幺幺胡：全手只有幺九与字牌（且含字、含幺九；纯幺九归全幺九，纯字归字一色）
+    if (allTiles.every(t => isTerminal(t) || isHonor(t)) && hasHonor && suitsPresent.length) qingNames.push('幺幺胡');
+    if (counts[31] >= 3 && counts[32] >= 3 && counts[33] >= 3) qingNames.push('大三元');
+    const baseQingNames = qingNames;
+    if (!allTiles.some(t => isTerminal(t) || isHonor(t))) baseItems.push({ name: '断幺九', fan: 3 });
+    if (missingSuit && !hasHonor) baseItems.push({ name: '硬缺', fan: 3 });
+    if (missingSuit && hasHonor) baseItems.push({ name: '软缺', fan: 2 });
+    if (suitsPresent.length === 1 && hasHonor) baseItems.push({ name: '混一色', fan: 3 });
+    const openMeld = melds.some(m => m.type !== 'ankong');
+    if (!openMeld) baseItems.push({ name: '不下地', fan: 1 });
+    const kongCount = melds.filter(m => m.type !== 'pong').length;
+    if (kongCount) baseItems.push({ name: '开杠×' + kongCount, fan: kongCount });
+
+    // 与分解有关的番：取总番最高的一种拆法
+    let best = null;
+    for (const d of decomps) {
+      const items = baseItems.slice();
+      // 姊妹铺：同门两副相同顺子（如667788=678+678）；双姊妹铺：两组这样的连对+一对将，算清
+      const seqKeys = d.melds.filter(m => m.kind === 'seq').map(m => m.tile);
+      const seqCount = {};
+      for (const k of seqKeys) seqCount[k] = (seqCount[k] || 0) + 1;
+      const sisterGroups = Object.values(seqCount).filter(n => n >= 2).length;
+      const isDoubleSister = sisterGroups >= 2 && melds.length === 0;
+      const qNames = baseQingNames.concat(isDoubleSister ? ['双姊妹铺'] : []);
+      if (qNames.length) items.unshift({ name: qNames.join('·') + '（清底）', fan: 30 });
+      if (!isDoubleSister && sisterGroups === 1) items.push({ name: '姊妹铺', fan: 3 });
+      const allMelds = melds.map(m => ({ kind: 'trip', tile: m.tile })).concat(d.melds);
+      if (allMelds.every(m => m.kind === 'seq')) items.push({ name: '平胡', fan: 3 });
+      if (allMelds.every(m => m.kind === 'trip')) items.push({ name: '对对胡', fan: 3 });
+      // 一条龙：同门123+456+789三副顺子
+      for (let s = 0; s < 3; s++) {
+        const starts = new Set(allMelds.filter(m => m.kind === 'seq' && suitOf(m.tile) === s).map(m => rankOf(m.tile)));
+        if (starts.has(1) && starts.has(4) && starts.has(7)) { items.push({ name: '一条龙', fan: 3 }); break; }
+      }
+      // 门风/圈风刻（重叠叠加）
+      const tripTiles = allMelds.filter(m => m.kind === 'trip').map(m => m.tile);
+      if (ctx.seatWind != null && tripTiles.includes(27 + ctx.seatWind)) items.push({ name: '门风刻', fan: 1 });
+      if (ctx.roundWind != null && tripTiles.includes(27 + ctx.roundWind)) items.push({ name: '圈风刻', fan: 1 });
+      const sum = items.reduce((x, i) => x + i.fan, 0);
+      if (!best || sum > best.sum) best = { items, sum, decomp: d, isQing: qNames.length > 0 };
+    }
+    const items = best.items;
+    if (ctx.tianhu) items.push({ name: '天胡', fan: 4 });
+    if (ctx.dihu) items.push({ name: '地胡', fan: 4 });
+    if (ctx.haidi) items.push({ name: '海底', fan: 1 });
+    if (ctx.kongDraw) items.push({ name: '杠后花', fan: 3 });
+    else if (ctx.selfDraw) items.push({ name: '自摸', fan: 1 });
+    if (ctx.robKong) items.push({ name: '抢杠胡', fan: 0 });
+    const rawTotal = items.reduce((x, i) => x + i.fan, 0);
+    const fanWithoutSelf = rawTotal - ((!ctx.kongDraw && ctx.selfDraw) ? 1 : 0);
+    const isQing = best.isQing;
+    const capped = !isQing && rawTotal > 7;
+    return {
+      winning: true, eligible: fanWithoutSelf >= 3, items, rawTotal,
+      total: capped ? 7 : rawTotal, capped, isQing, fanWithoutSelf,
+    };
+  }
+
+  /* ---------- 牌局状态机（房主/Worker 权威） ---------- */
+  const AI_NAMES = ['电脑·阿强', '电脑·小梅', '电脑·老王', '电脑·阿珍'];
+  function createState() {
+    return {
+      phase: 'lobby', // lobby|discard|claim|robkong|settlement
+      players: [0, 1, 2, 3].map(i => ({
+        seat: i, name: AI_NAMES[i], clientId: null, isAI: true, connected: false, auto: false,
+        score: 0, hand: [], melds: [], discards: [], draws: 0,
+      })),
+      wall: [], dealer: 0, roundWind: 0, handNo: 0, turn: 0,
+      lastDiscard: null, claim: null, rob: null, settlement: null,
+      drawnTile: null, kongDraw: false, haidi: false, firstDiscardDone: false,
+      log: [], actionDeadline: 0, seq: 0, hostSeat: 0,
+    };
+  }
+  const seatWindOf = (state, seat) => (seat - state.dealer + 4) % 4;
+  const effectiveAI = p => p.isAI || p.auto || !p.connected;
+  function log(state, text, announce) {
+    state.log.push({ text, announce: announce || null, seq: ++state.seq });
+    if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
+  }
+  function joinPlayer(state, clientId, name) {
+    // 同一 clientId 重连：接回原座位（离开托管后回来）
+    let p = state.players.find(x => x.clientId && x.clientId === clientId);
+    if (!p) p = state.players.find(x => x.isAI && !x.clientId) || state.players.find(x => x.isAI);
+    if (!p) return -1; // 满员，观战
+    p.clientId = clientId; p.name = (name || '玩家').slice(0, 12);
+    p.isAI = false; p.connected = true; p.auto = false;
+    log(state, p.name + ' 加入（座位' + (p.seat + 1) + '）');
+    return p.seat;
+  }
+  function leavePlayer(state, seat) {
+    const p = state.players[seat]; if (!p || p.isAI) return;
+    p.connected = false; // 托管：电脑接打，clientId 保留可重连接回
+    log(state, p.name + ' 离开，电脑托管');
+  }
+  function startHand(state, opts) {
+    opts = opts || {};
+    if (opts.resetScores) state.players.forEach(p => { p.score = 0; });
+    if (opts.dealer != null) state.dealer = opts.dealer;
+    state.handNo++;
+    state.wall = buildWall(opts.seed != null ? mulberry32(opts.seed) : null);
+    state.settlement = null; state.claim = null; state.rob = null; state.lastDiscard = null;
+    state.firstDiscardDone = false; state.kongDraw = false; state.haidi = false;
+    for (const p of state.players) { p.hand = []; p.melds = []; p.discards = []; p.draws = 0; }
+    for (let i = 0; i < 13; i++) for (let s = 0; s < 4; s++) state.players[(state.dealer + s) % 4].hand.push(state.wall.pop());
+    const dealer = state.players[state.dealer];
+    state.drawnTile = state.wall.pop();
+    dealer.hand.push(state.drawnTile); dealer.draws = 1;
+    for (const p of state.players) p.hand = sortTiles(p.hand);
+    state.turn = state.dealer; state.phase = 'discard';
+    setDeadline(state);
+    log(state, '第' + state.handNo + '局开始，' + dealer.name + ' 坐庄（' + WIND_NAMES[state.roundWind] + '圈）');
+    return state;
+  }
+  function actorSeat(state) {
+    if (state.phase === 'discard') return state.turn;
+    if (state.phase === 'claim' && state.claim) return state.claim.seat;
+    if (state.phase === 'robkong' && state.rob) {
+      const pending = state.rob.robbers.filter(r => !state.rob.responses[r]);
+      return pending.length ? pending[0] : -1;
+    }
+    return -1;
+  }
+  function setDeadline(state, now) {
+    const seat = actorSeat(state);
+    if (seat < 0 || effectiveAI(state.players[seat])) { state.actionDeadline = 0; return; }
+    const ms = state.phase === 'discard' ? 30000 : 15000;
+    state.actionDeadline = (now || Date.now()) + ms;
+  }
+  function huContext(state, seat, extra) {
+    const p = state.players[seat];
+    return Object.assign({
+      seatWind: seatWindOf(state, seat), roundWind: state.roundWind,
+      selfDraw: true, kongDraw: state.kongDraw, haidi: state.haidi,
+      tianhu: seat === state.dealer && p.draws === 1 && !state.firstDiscardDone && p.melds.length === 0,
+      dihu: seat !== state.dealer && p.draws === 1 && p.melds.length === 0 &&
+        state.players.every(x => x.melds.length === 0) &&
+        state.players.reduce((n, x) => n + x.discards.length, 0) <= 1,
+    }, extra || {});
+  }
+  function settleHu(state, winnerSeat, evalResult, opts) {
+    opts = opts || {};
+    const total = evalResult.total;
+    const deltas = [0, 0, 0, 0];
+    if (opts.robPayer != null) { // 抢杠胡：开杠者包三家
+      deltas[opts.robPayer] = -3 * total; deltas[winnerSeat] = 3 * total;
+    } else {
+      for (let s = 0; s < 4; s++) deltas[s] = s === winnerSeat ? 3 * total : -total;
+    }
+    state.players.forEach((p, s) => { p.score += deltas[s]; });
+    const winner = state.players[winnerSeat];
+    state.settlement = {
+      type: opts.robPayer != null ? 'robkong' : 'hu', winner: winnerSeat, winnerName: winner.name,
+      items: evalResult.items, total, capped: evalResult.capped, rawTotal: evalResult.rawTotal,
+      deltas, hand: sortTiles(winner.hand), melds: winner.melds, robPayer: opts.robPayer != null ? opts.robPayer : null,
+    };
+    state.phase = 'settlement'; state.claim = null; state.rob = null; state.actionDeadline = 0;
+    // 庄家轮转：庄家胡连庄，闲家胡则下家接庄
+    if (winnerSeat !== state.dealer) advanceDealer(state);
+    log(state, winner.name + (opts.robPayer != null ? ' 抢杠胡' : ' 自摸胡') + '，' + total + '番', '胡');
+  }
+  function settleDraw(state) {
+    state.settlement = { type: 'draw', winner: -1, items: [], total: 0, deltas: [0, 0, 0, 0], hand: [], melds: [] };
+    state.phase = 'settlement'; state.claim = null; state.rob = null; state.actionDeadline = 0;
+    log(state, '牌墙摸完，流局，庄家连庄', '流局');
+  }
+  function advanceDealer(state) {
+    state.dealer = (state.dealer + 1) % 4;
+    if (state.dealer === state.hostSeat) state.roundWind = (state.roundWind + 1) % 4;
+  }
+  function drawFor(state, seat, kong) {
+    if (!state.wall.length) { settleDraw(state); return false; }
+    const tile = state.wall.pop();
+    const p = state.players[seat];
+    p.hand.push(tile); p.hand = sortTiles(p.hand); p.draws++;
+    state.turn = seat; state.phase = 'discard'; state.drawnTile = tile;
+    state.kongDraw = !!kong; state.haidi = state.wall.length === 0;
+    setDeadline(state);
+    return true;
+  }
+  function findRobbers(state, tile, excludeSeats) {
+    const robbers = [];
+    for (let s = 0; s < 4; s++) {
+      if (excludeSeats.includes(s)) continue;
+      const p = state.players[s];
+      const ev = evaluate(p.hand.concat([tile]), p.melds, {
+        seatWind: seatWindOf(state, s), roundWind: state.roundWind,
+        selfDraw: false, robKong: true,
+      });
+      if (ev.winning && ev.eligible) robbers.push(s);
+    }
+    return robbers;
+  }
+  function completeKong(state, seat, tile, type, fromSeat) {
+    const p = state.players[seat];
+    if (type === 'kong') { // 明杠：从手里去3张，弃牌堆那张被拿走
+      removeTiles(p, tile, 3);
+      const from = state.players[fromSeat];
+      const idx = from.discards.lastIndexOf(tile); if (idx >= 0) from.discards.splice(idx, 1);
+      p.melds.push({ type: 'kong', tile });
+    } else if (type === 'ankong') {
+      removeTiles(p, tile, 4); p.melds.push({ type: 'ankong', tile });
+    } else if (type === 'jiagang') {
+      removeTiles(p, tile, 1);
+      const m = p.melds.find(x => x.type === 'pong' && x.tile === tile); if (m) m.type = 'jiagang';
+    }
+    log(state, p.name + ' ' + ({ kong: '明杠', ankong: '暗杠', jiagang: '补杠' })[type] + ' ' + tileName(tile), '杠');
+    drawFor(state, seat, true);
+  }
+  function removeTiles(p, tile, n) {
+    for (let i = 0; i < n; i++) { const idx = p.hand.indexOf(tile); if (idx >= 0) p.hand.splice(idx, 1); }
+  }
+  function afterDiscard(state, seat, tile) {
+    state.lastDiscard = { seat, tile };
+    // 碰/杠判定（不能吃、不能点炮胡，只有碰杠）
+    for (let k = 1; k <= 3; k++) {
+      const s = (seat + k) % 4;
+      const cnt = countsOf(state.players[s].hand)[tile];
+      if (cnt >= 2) {
+        state.phase = 'claim';
+        state.claim = { seat: s, from: seat, tile, canPong: true, canKong: cnt >= 3 };
+        setDeadline(state);
+        return;
+      }
+    }
+    drawFor(state, (seat + 1) % 4, false);
+  }
+
+  /* action: {type:'discard',tile}|{type:'hu'}|{type:'pong'}|{type:'kong'}|{type:'pass'}|
+             {type:'ankong',tile}|{type:'jiagang',tile}|{type:'robHu'}|{type:'setAuto',auto} */
+  function applyAction(state, seat, action) {
+    const p = state.players[seat];
+    if (!p || !action) return { ok: false, error: '无效操作' };
+    if (action.type === 'setAuto') { p.auto = !!action.auto; setDeadline(state); return { ok: true }; }
+
+    if (state.phase === 'discard' && seat === state.turn) {
+      if (action.type === 'hu') {
+        const ev = evaluate(p.hand, p.melds, huContext(state, seat));
+        if (!ev.winning) return { ok: false, error: '还没成胡牌型（七对不算胡）' };
+        if (!ev.eligible) return { ok: false, error: '牌型只有' + ev.fanWithoutSelf + '番，满3番才能胡' };
+        settleHu(state, seat, ev);
+        return { ok: true };
+      }
+      if (action.type === 'ankong' || action.type === 'jiagang') {
+        const tile = action.tile, cnt = countsOf(p.hand)[tile];
+        if (action.type === 'ankong' && cnt !== 4) return { ok: false, error: '没有四张不能暗杠' };
+        if (action.type === 'jiagang' && !(cnt >= 1 && p.melds.some(m => m.type === 'pong' && m.tile === tile)))
+          return { ok: false, error: '没有碰过的这张牌不能补杠' };
+        if (action.type === 'jiagang') {
+          const robbers = findRobbers(state, tile, [seat]);
+          if (robbers.length) {
+            state.phase = 'robkong';
+            state.rob = { kind: 'jiagang', kongSeat: seat, tile, fromSeat: seat, robbers, responses: {} };
+            setDeadline(state);
+            log(state, p.name + ' 补杠 ' + tileName(tile) + '，等待是否抢杠');
+            return { ok: true };
+          }
+        }
+        completeKong(state, seat, tile, action.type, seat); // 暗杠不可抢，直接完成
+        return { ok: true };
+      }
+      if (action.type === 'discard') {
+        const idx = p.hand.indexOf(action.tile);
+        if (idx < 0) return { ok: false, error: '手里没有这张牌' };
+        p.hand.splice(idx, 1); p.discards.push(action.tile);
+        state.firstDiscardDone = true; state.drawnTile = null; state.kongDraw = false; state.haidi = false;
+        log(state, p.name + ' 打 ' + tileName(action.tile), tileName(action.tile));
+        afterDiscard(state, seat, action.tile);
+        return { ok: true };
+      }
+    }
+
+    if (state.phase === 'claim' && state.claim && seat === state.claim.seat) {
+      const { tile, from } = state.claim;
+      if (action.type === 'pass') {
+        state.claim = null;
+        drawFor(state, (from + 1) % 4, false);
+        return { ok: true };
+      }
+      if (action.type === 'pong') {
+        removeTiles(p, tile, 2);
+        const fp = state.players[from]; const idx = fp.discards.lastIndexOf(tile); if (idx >= 0) fp.discards.splice(idx, 1);
+        p.melds.push({ type: 'pong', tile });
+        state.claim = null; state.turn = seat; state.phase = 'discard';
+        state.drawnTile = null; state.kongDraw = false; state.haidi = false;
+        setDeadline(state);
+        log(state, p.name + ' 碰 ' + tileName(tile), '碰');
+        return { ok: true };
+      }
+      if (action.type === 'kong' && state.claim.canKong) {
+        const robbers = findRobbers(state, tile, [seat, from]); // 明杠可抢
+        if (robbers.length) {
+          state.phase = 'robkong';
+          state.rob = { kind: 'kong', kongSeat: seat, tile, fromSeat: from, robbers, responses: {} };
+          state.claim = null; setDeadline(state);
+          log(state, p.name + ' 明杠 ' + tileName(tile) + '，等待是否抢杠');
+          return { ok: true };
+        }
+        state.claim = null;
+        completeKong(state, seat, tile, 'kong', from);
+        return { ok: true };
+      }
+    }
+
+    if (state.phase === 'robkong' && state.rob && state.rob.robbers.includes(seat)) {
+      if (action.type === 'robHu') {
+        const tile = state.rob.tile, kongSeat = state.rob.kongSeat;
+        p.hand.push(tile); p.hand = sortTiles(p.hand);
+        const ev = evaluate(p.hand, p.melds, {
+          seatWind: seatWindOf(state, seat), roundWind: state.roundWind, selfDraw: false, robKong: true,
+        });
+        settleHu(state, seat, ev, { robPayer: kongSeat });
+        return { ok: true };
+      }
+      if (action.type === 'pass') {
+        state.rob.responses[seat] = 'pass';
+        if (state.rob.robbers.every(r => state.rob.responses[r])) {
+          const { kind, kongSeat, tile, fromSeat } = state.rob;
+          state.rob = null;
+          completeKong(state, kongSeat, tile, kind, fromSeat);
+        } else setDeadline(state);
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: '现在不能这样操作' };
+  }
+
+  /* 超时托管：真人超时自动过/自动出牌，整桌不卡死 */
+  function checkTimeout(state, now) {
+    if (!state.actionDeadline || (now || Date.now()) < state.actionDeadline) return false;
+    const seat = actorSeat(state);
+    if (seat < 0) return false;
+    const action = aiDecide(state, seat) || { type: 'pass' };
+    state.actionDeadline = 0;
+    applyAction(state, seat, action.type === 'hu' || action.type === 'robHu' ? action : (state.phase === 'discard' ? action : { type: 'pass' }));
+    return true;
+  }
+
+  /* ---------- 电脑 AI ---------- */
+  function visibleCounts(state, seat) {
+    const c = countsOf(state.players[seat].hand);
+    for (const p of state.players) {
+      for (const t of p.discards) c[t]++;
+      for (const m of p.melds) c[m.tile] += m.type === 'pong' ? 3 : 4;
+    }
+    return c;
+  }
+  function fanPotential(hand, melds) {
+    let score = 0;
+    const all = hand.concat(melds.map(m => m.tile));
+    const suits = [0, 1, 2].filter(s => all.some(t => suitOf(t) === s));
+    if (suits.length <= 2) score += 6;               // 缺门方向
+    if (suits.length === 1) score += 10;             // 一色方向
+    if (!all.some(t => isTerminal(t) || isHonor(t))) score += 6; // 断幺九方向
+    if (!melds.some(m => m.type !== 'ankong')) score += 2;       // 不下地
+    const c = countsOf(hand);
+    for (let t = 0; t < 34; t++) { if (c[t] === 2) score += 1.5; if (c[t] >= 3) score += 3; }
+    return score;
+  }
+  function chooseDiscard(state, seat) {
+    const p = state.players[seat];
+    const visible = visibleCounts(state, seat);
+    let best = null;
+    for (const tile of [...new Set(p.hand)]) {
+      const rest = p.hand.slice(); rest.splice(rest.indexOf(tile), 1);
+      const sh = shanten(rest, p.melds.length);
+      let ukeire = 0;
+      if (sh <= 0) {
+        for (let t = 0; t < 34; t++) {
+          const remain = 4 - visible[t] + (t === tile ? 1 : 0);
+          if (remain <= 0) continue;
+          if (shanten(rest.concat([t]), p.melds.length) < sh) ukeire += remain;
+        }
+      }
+      let score = -sh * 100 + ukeire * 2 + fanPotential(rest, p.melds);
+      if (isHonor(tile)) score += 1.2; else if (isTerminal(tile)) score += 0.6;
+      if (countsOf(p.hand)[tile] === 1) score += 0.8;
+      if (!best || score > best.score) best = { tile, score };
+    }
+    return best.tile;
+  }
+  function aiDecide(state, seat) {
+    const p = state.players[seat];
+    if (state.phase === 'robkong' && state.rob && state.rob.robbers.includes(seat) && !state.rob.responses[seat])
+      return { type: 'robHu' };
+    if (state.phase === 'claim' && state.claim && state.claim.seat === seat) {
+      const { tile, canKong } = state.claim;
+      if (canKong) return { type: 'kong' };
+      const before = shanten(p.hand, p.melds.length);
+      const rest = p.hand.slice(); removeFrom(rest, tile, 2);
+      const after = shanten(rest, p.melds.length + 1);
+      const valuable = isHonor(tile) || p.melds.length > 0;
+      if (after < before || (after === before && valuable && before <= 2)) return { type: 'pong' };
+      return { type: 'pass' };
+    }
+    if (state.phase === 'discard' && state.turn === seat) {
+      const ev = evaluate(p.hand, p.melds, huContext(state, seat));
+      if (ev.winning && ev.eligible) return { type: 'hu' };
+      const c = countsOf(p.hand);
+      const shBefore = shanten(p.hand, p.melds.length);
+      for (let t = 0; t < 34; t++) {
+        if (c[t] === 4) {
+          const rest = p.hand.filter(x => x !== t);
+          if (shanten(rest, p.melds.length + 1) <= shBefore) return { type: 'ankong', tile: t };
+        }
+      }
+      for (const m of p.melds) {
+        if (m.type === 'pong' && c[m.tile] >= 1) {
+          const rest = p.hand.slice(); removeFrom(rest, m.tile, 1);
+          if (shanten(rest, p.melds.length) <= shBefore) return { type: 'jiagang', tile: m.tile };
+        }
+      }
+      return { type: 'discard', tile: chooseDiscard(state, seat) };
+    }
+    return null;
+  }
+  function removeFrom(arr, tile, n) { for (let i = 0; i < n; i++) { const i2 = arr.indexOf(tile); if (i2 >= 0) arr.splice(i2, 1); } }
+  /* 推进一格电脑/托管操作；返回是否动了 */
+  function stepAI(state) {
+    if (state.phase === 'robkong' && state.rob) {
+      const seat = state.rob.robbers.find(r => !state.rob.responses[r] && effectiveAI(state.players[r]));
+      if (seat == null) return false;
+      return applyAction(state, seat, aiDecide(state, seat)).ok;
+    }
+    const seat = actorSeat(state);
+    if (seat < 0 || !effectiveAI(state.players[seat])) return false;
+    const action = aiDecide(state, seat);
+    if (!action) return false;
+    return applyAction(state, seat, action).ok;
+  }
+
+  /* ---------- 给某个座位看的公开视图（不泄露别人手牌） ---------- */
+  function viewFor(state, seat) {
+    const me = seat >= 0 ? state.players[seat] : null;
+    const view = {
+      phase: state.phase, handNo: state.handNo, dealer: state.dealer, roundWind: state.roundWind,
+      turn: state.turn, wallCount: state.wall.length, mySeat: seat, hostSeat: state.hostSeat,
+      lastDiscard: state.lastDiscard, settlement: state.settlement,
+      actionDeadline: state.actionDeadline, seq: state.seq,
+      log: state.log.slice(-12),
+      players: state.players.map(p => ({
+        seat: p.seat, name: p.name, isAI: p.isAI, connected: p.connected, auto: p.auto,
+        score: p.score, melds: p.melds, discards: p.discards, handCount: p.hand.length,
+        seatWind: seatWindOf(state, p.seat),
+      })),
+      myHand: me ? me.hand : [], drawnTile: seat === state.turn ? state.drawnTile : null,
+      claim: state.claim && state.claim.seat === seat ? state.claim : null,
+      claimSeat: state.claim ? state.claim.seat : -1,
+      rob: state.rob ? { tile: state.rob.tile, kongSeat: state.rob.kongSeat, canRob: state.rob.robbers.includes(seat) && !state.rob.responses[seat] } : null,
+      actions: { canHu: false, huFan: 0, ankong: [], jiagang: [] },
+    };
+    if (me && state.phase === 'discard' && state.turn === seat) {
+      const ev = evaluate(me.hand, me.melds, huContext(state, seat));
+      view.actions.canHu = ev.winning && ev.eligible;
+      view.actions.huFan = ev.winning ? ev.total : 0;
+      view.actions.huHint = ev.winning && !ev.eligible ? '牌型' + ev.fanWithoutSelf + '番，未满3番不能胡' : '';
+      const c = countsOf(me.hand);
+      for (let t = 0; t < 34; t++) if (c[t] === 4) view.actions.ankong.push(t);
+      for (const m of me.melds) if (m.type === 'pong' && c[m.tile] >= 1) view.actions.jiagang.push(m.tile);
+    }
+    return view;
+  }
+
+  return {
+    SUIT_NAMES, NUM_CN, HONOR_NAMES, WIND_NAMES, suitOf, rankOf, isHonor, isTerminal,
+    tileName, tileShort, parseTiles, countsOf, sortTiles, buildWall, mulberry32,
+    decompose, isWinning, shanten, evaluate, createState, joinPlayer, leavePlayer,
+    startHand, applyAction, aiDecide, stepAI, checkTimeout, viewFor, actorSeat,
+    seatWindOf, effectiveAI, huContext,
+  };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = MJ;
+</script>
+<script>window.__MJ_TRANSPORT__ = "mqtt";</script>
+<script>/* 滁州五七翻联网麻将客户端。
+   静态版（mqtt）：房主浏览器是权威主机，MQTT over WSS 公共 broker 只传游戏消息；
+   Worker 版（ws）：Cloudflare Durable Object 是权威主机。两种模式共用同一引擎 MJ。 */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const TRANSPORT = window.__MJ_TRANSPORT__ || 'mqtt';
+  const BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker-cn.emqx.io:8084/mqtt',
+    'wss://test.mosquitto.org:8081/mqtt',
+  ];
+  const MQTT_CDNS = [
+    'https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js',
+    'https://unpkg.com/mqtt@5/dist/mqtt.min.js',
+  ];
+  const params = new URLSearchParams(location.search);
+  let clientId = localStorage.getItem('mj-client-id');
+  if (!clientId) { clientId = 'c' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('mj-client-id', clientId); }
+  $('nickname').value = localStorage.getItem('mj-nickname') || '';
+  if (params.get('room')) $('roomInput').value = params.get('room').toUpperCase();
+  $('netNote').textContent = TRANSPORT === 'ws'
+    ? '当前是服务器版：房间在云端，房主掉线牌局也在。把本页链接（带房间码）发给朋友即可。'
+    : '当前是静态版：房主浏览器做主机，经公共 MQTT 通道传消息（只有游戏状态、无敏感信息）。房主关页面房间就结束；朋友进不来时多半是网络挡了通道，可换网络重试，或用服务器版。';
+
+  let mode = 'none'; // solo | mqtt-host | mqtt-guest | ws
+  let view = null, mySeat = -1, isHost = false, roomCode = '', brokerIdx = +(params.get('b') || 0);
+  let hostState = null;             // solo / mqtt-host 的权威状态
+  const guests = new Map();         // mqtt-host: clientId -> seat
+  const lastSeen = new Map();       // mqtt-host: clientId -> ts
+  let mqttClient = null, ws = null, pingTimer = null, aiTimer = null, tickTimer = null;
+  let selectedTile = null, lastAnnounceSeq = 0, settlementShownSeq = -1, audioReady = false;
+  let musicOn = localStorage.getItem('mj-music') !== 'off';
+  let voiceOn = localStorage.getItem('mj-voice') !== 'off';
+
+  function toast(msg, ms) {
+    const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, ms || 3200);
+  }
+  function status(msg) { $('status').textContent = msg; }
+  function nickname() {
+    const n = $('nickname').value.trim();
+    if (!n) { toast('先填昵称'); $('nickname').focus(); return null; }
+    localStorage.setItem('mj-nickname', n); return n;
+  }
+  function genRoom() {
+    const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const buf = new Uint8Array(10); crypto.getRandomValues(buf);
+    return [...buf].map(b => chars[b % chars.length]).join('');
+  }
+  function inviteUrl() {
+    const u = new URL(location.href);
+    u.searchParams.set('room', roomCode);
+    if (TRANSPORT === 'mqtt') u.searchParams.set('b', String(brokerIdx)); else u.searchParams.delete('b');
+    return u.toString();
+  }
+  function showInvite() {
+    $('inviteBox').style.display = 'block';
+    $('inviteLink').value = inviteUrl();
+    $('roomInput').value = roomCode;
+    history.replaceState(null, '', inviteUrl());
+  }
+  $('copyBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(inviteUrl()); toast('邀请链接已复制，发给朋友吧'); }
+    catch (e) { $('inviteLink').select(); document.execCommand('copy'); toast('已选中链接，长按复制'); }
+  };
+
+  /* ---------- 牌面渲染（真牌样式） ---------- */
+  const TONG_POS = { 1: [4], 2: [1, 7], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8], 7: [0, 2, 3, 4, 5, 6, 8], 8: [0, 1, 2, 3, 5, 6, 7, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+  const TIAO_POS = { 2: [1, 7], 3: [1, 4, 7], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8], 7: [0, 2, 3, 4, 5, 6, 8], 8: [0, 1, 2, 3, 5, 6, 7, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+  const DOT_COLORS = ['#2456a6', '#c0272d', '#1e7a4c'];
+  function tileHTML(t, cls) {
+    cls = cls || '';
+    let inner = '';
+    if (t < 9) inner = '<span class="wanNum">' + MJ.NUM_CN[t] + '</span><span class="wanChar">萬</span>';
+    else if (t === 9) inner = '<svg class="bird" viewBox="0 0 40 48"><path d="M20 6 C26 2 32 6 31 12 C36 14 34 22 28 24 C30 34 24 42 17 42 C10 42 6 34 9 27 C4 24 6 15 12 14 C12 8 16 5 20 6Z" fill="#1e7a4c"/><circle cx="24" cy="13" r="2.4" fill="#fff"/><circle cx="24" cy="13" r="1.2" fill="#222"/><path d="M30 15 L38 18 L30 21Z" fill="#c0272d"/><path d="M12 30 C16 26 24 26 27 31 C22 35 15 35 12 30Z" fill="#c0272d" opacity=".85"/><path d="M16 42 L14 47 M22 42 L23 47" stroke="#8a5a00" stroke-width="2"/></svg>';
+    else if (t < 18) {
+      const pos = TIAO_POS[t - 8];
+      inner = '<span class="sticks">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i =>
+        pos.includes(i) ? '<span class="stick"></span>' : '<span></span>').join('') + '</span>';
+    } else if (t < 27) {
+      const n = t - 17, pos = TONG_POS[n];
+      inner = '<span class="dots">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i =>
+        pos.includes(i) ? '<span class="dot" style="color:' + DOT_COLORS[(i + n) % 3] + '"></span>' : '<span></span>').join('') + '</span>';
+    } else if (t <= 30) inner = '<span class="honor wind">' + MJ.HONOR_NAMES[t - 27] + '</span>';
+    else if (t === 31) inner = '<span class="honor zhong">中</span>';
+    else if (t === 32) inner = '<span class="honor fa">發</span>';
+    else inner = '<span class="bai"></span>';
+    return '<div class="tile ' + cls + '" title="' + MJ.tileName(t) + '">' + inner + '</div>';
+  }
+  const backHTML = cls => '<div class="tile back ' + (cls || '') + '"></div>';
+
+  /* ---------- 音乐（WebAudio 古筝风）与报牌（中文女声） ---------- */
+  let audioCtx = null, musicTimer = null, noteIdx = 0;
+  const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99, 880];
+  const MELODY = [4, 5, 6, 5, 4, 2, 3, 4, -1, 5, 6, 7, 6, 5, 4, 3, 2, 3, 4, 5, 4, -1, 2, 1, 2, 3, 2, 0, -1, -1];
+  function pluck(freq, vol, dur) {
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.value = freq;
+    const osc2 = audioCtx.createOscillator(), gain2 = audioCtx.createGain();
+    osc2.type = 'sine'; osc2.frequency.value = freq * 2;
+    gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    gain2.gain.setValueAtTime(vol * 0.35, t); gain2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.5);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc2.connect(gain2).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur); osc2.start(t); osc2.stop(t + dur * 0.5);
+  }
+  function startMusic() {
+    if (!audioCtx || musicTimer || !musicOn) return;
+    musicTimer = setInterval(() => {
+      const n = MELODY[noteIdx % MELODY.length]; noteIdx++;
+      if (n >= 0) pluck(SCALE[n], 0.12, 1.4);
+      if (noteIdx % 8 === 0) pluck(SCALE[0] / 2, 0.07, 2.2);
+    }, 430);
+  }
+  function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
+  function ensureAudio() {
+    if (audioReady) { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); return; }
+    audioReady = true;
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+    if (musicOn) startMusic();
+    if (voiceOn && 'speechSynthesis' in window) speechSynthesis.getVoices();
+  }
+  document.addEventListener('pointerdown', ensureAudio, { once: false });
+  function speak(text) {
+    if (!voiceOn || !text) return;
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN'; u.rate = 1.05; u.pitch = 1.15;
+      const voices = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+      const female = voices.find(v => /female|女|xiaoxiao|tingting|mei|yao|huihui/i.test(v.name)) || voices[0];
+      if (female) u.voice = female;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } else if (audioCtx) { pluck(880, 0.15, 0.5); }
+  }
+  function bigAnnounce(text) {
+    const el = $('announce');
+    el.querySelector('span').textContent = text;
+    el.style.display = 'flex';
+    clearTimeout(bigAnnounce._t);
+    bigAnnounce._t = setTimeout(() => { el.style.display = 'none'; }, 1100);
+  }
+  function syncToggles() {
+    $('musicBtn').textContent = musicOn ? '🎵 音乐开' : '🎵 音乐关';
+    $('voiceBtn').textContent = voiceOn ? '🔊 报牌开' : '🔊 报牌关';
+  }
+  $('musicBtn').onclick = () => { musicOn = !musicOn; localStorage.setItem('mj-music', musicOn ? 'on' : 'off'); ensureAudio(); musicOn ? startMusic() : stopMusic(); syncToggles(); };
+  $('voiceBtn').onclick = () => { voiceOn = !voiceOn; localStorage.setItem('mj-voice', voiceOn ? 'on' : 'off'); ensureAudio(); if (voiceOn) speak('报牌开'); syncToggles(); };
+  syncToggles();
+
+  /* ---------- 权威主机（单机 / MQTT房主） ---------- */
+  function hostInit(name) {
+    hostState = MJ.createState();
+    mySeat = MJ.joinPlayer(hostState, clientId, name);
+    hostState.hostSeat = mySeat; isHost = true;
+    guests.clear(); lastSeen.clear();
+  }
+  function publishViews() {
+    if (!hostState) return;
+    onView(MJ.viewFor(hostState, mySeat));
+    if (mode === 'mqtt-host' && mqttClient && mqttClient.connected) {
+      for (const [cid, seat] of guests) {
+        mqttClient.publish(topic('state/' + cid), JSON.stringify(MJ.viewFor(hostState, seat)), { qos: 0 });
+      }
+    }
+  }
+  function hostAfterChange() { publishViews(); scheduleAI(); }
+  function scheduleAI() {
+    clearTimeout(aiTimer);
+    if (!hostState || hostState.phase === 'lobby' || hostState.phase === 'settlement') return;
+    const seat = MJ.actorSeat(hostState);
+    const robAI = hostState.phase === 'robkong' && hostState.rob &&
+      hostState.rob.robbers.some(r => !hostState.rob.responses[r] && MJ.effectiveAI(hostState.players[r]));
+    if (robAI || (seat >= 0 && MJ.effectiveAI(hostState.players[seat]))) {
+      aiTimer = setTimeout(() => { if (MJ.stepAI(hostState)) hostAfterChange(); else scheduleAI(); }, 760);
+    }
+  }
+  function hostAction(seat, action) {
+    if (!hostState) return;
+    if (action.type === 'start') {
+      if (seat !== hostState.hostSeat) return;
+      MJ.startHand(hostState, action.resetScores ? { resetScores: true } : {});
+    } else {
+      const res = MJ.applyAction(hostState, seat, action);
+      if (!res.ok && seat === mySeat) toast(res.error);
+    }
+    hostAfterChange();
+  }
+  // 超时托管 + 掉线检测（房主侧）
+  tickTimer = setInterval(() => {
+    if (hostState && (mode === 'solo' || mode === 'mqtt-host')) {
+      let changed = false;
+      if (MJ.checkTimeout(hostState)) changed = true;
+      if (mode === 'mqtt-host') {
+        const now = Date.now();
+        for (const [cid, seat] of guests) {
+          const p = hostState.players[seat];
+          if (p.connected && now - (lastSeen.get(cid) || 0) > 16000) { MJ.leavePlayer(hostState, seat); changed = true; }
+        }
+      }
+      if (changed) hostAfterChange();
+    }
+    renderCountdown();
+  }, 1000);
+
+  /* ---------- MQTT 通道 ---------- */
+  const topic = suffix => 'chuzhou-mj-v1/' + roomCode + '/' + suffix;
+  function loadMqttLib() {
+    if (window.mqtt) return Promise.resolve(true);
+    return MQTT_CDNS.reduce((chain, url) => chain.then(ok => ok || new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = url; s.onload = () => resolve(!!window.mqtt); s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+      setTimeout(() => resolve(!!window.mqtt), 8000);
+    })), Promise.resolve(false));
+  }
+  function connectBroker(startIdx) {
+    return new Promise((resolve, reject) => {
+      let idx = startIdx % BROKERS.length, tried = 0;
+      const attempt = () => {
+        status('正在连接消息通道（' + BROKERS[idx].split('/')[2] + '）…');
+        const client = window.mqtt.connect(BROKERS[idx], {
+          clientId: 'mj-' + clientId + '-' + Math.random().toString(36).slice(2, 7),
+          connectTimeout: 6000, reconnectPeriod: 3000, clean: true,
+        });
+        let settled = false;
+        client.on('connect', () => { if (!settled) { settled = true; brokerIdx = idx; resolve(client); } });
+        client.on('error', () => {
+          if (settled) return;
+          settled = true;
+          try { client.end(true); } catch (e) { /* ignore */ }
+          tried++;
+          if (tried >= BROKERS.length) reject(new Error('所有消息通道都连不上'));
+          else { idx = (idx + 1) % BROKERS.length; attempt(); }
+        });
+      };
+      attempt();
+    });
+  }
+  async function mqttSetup(asHost) {
+    const name = nickname(); if (!name) return;
+    status('正在加载联网组件…');
+    if (!(await loadMqttLib())) {
+      status('联网组件（MQTT.js）从 CDN 加载失败：网络可能挡了 CDN。可以先点“单机跟电脑打”，或换个网络刷新再试。');
+      toast('联网组件加载失败，可先单机玩');
+      return;
+    }
+    try {
+      mqttClient = await connectBroker(asHost ? 0 : brokerIdx);
+    } catch (e) {
+      status('消息通道连不上（公共 broker 可能被网络挡住）。可以换网络重试，或先单机跟电脑打。');
+      return;
+    }
+    ensureAudio();
+    if (asHost) {
+      mode = 'mqtt-host';
+      hostInit(name);
+      showInvite();
+      mqttClient.subscribe([topic('join'), topic('action'), topic('ping')], { qos: 0 });
+      mqttClient.on('message', (t, payload) => {
+        let msg; try { msg = JSON.parse(payload.toString()); } catch (e) { return; }
+        if (!msg || !msg.clientId) return;
+        lastSeen.set(msg.clientId, Date.now());
+        if (t === topic('join')) {
+          const seat = MJ.joinPlayer(hostState, msg.clientId, msg.name || '朋友');
+          guests.set(msg.clientId, seat);
+          mqttClient.publish(topic('welcome/' + msg.clientId), JSON.stringify({ seat }), { qos: 0 });
+          status((msg.name || '朋友') + ' 已加入（座位' + (seat + 1) + '）');
+          hostAfterChange();
+        } else if (t === topic('action')) {
+          const seat = guests.get(msg.clientId);
+          if (seat == null || seat < 0) return;
+          const p = hostState.players[seat];
+          if (!p.connected) { p.connected = true; }
+          hostAction(seat, msg.action || {});
+        } else if (t === topic('ping')) {
+          const seat = guests.get(msg.clientId);
+          if (seat != null && seat >= 0 && !hostState.players[seat].connected) {
+            hostState.players[seat].connected = true; hostAfterChange();
+          }
+        }
+      });
+      status('房间已创建，房间码 ' + roomCode + '。把邀请链接发给朋友；空位电脑顶替，现在就能开始。');
+      $('startBtn').disabled = false;
+      publishViews();
+    } else {
+      mode = 'mqtt-guest'; isHost = false;
+      mqttClient.subscribe([topic('welcome/' + clientId), topic('state/' + clientId)], { qos: 0 });
+      let welcomed = false;
+      mqttClient.on('message', (t, payload) => {
+        let msg; try { msg = JSON.parse(payload.toString()); } catch (e) { return; }
+        if (t === topic('welcome/' + clientId)) {
+          welcomed = true; mySeat = msg.seat;
+          status(mySeat >= 0 ? '已加入房间，座位' + (mySeat + 1) + '，等房主开始（或牌局进行中接替电脑）' : '房间已满，你在观战');
+        } else if (t === topic('state/' + clientId)) {
+          if (mySeat < 0 && msg.mySeat != null) mySeat = msg.mySeat;
+          onView(msg);
+        }
+      });
+      const sendJoin = () => mqttClient.publish(topic('join'), JSON.stringify({ clientId, name }), { qos: 0 });
+      sendJoin();
+      clearInterval(pingTimer);
+      pingTimer = setInterval(() => {
+        if (mqttClient && mqttClient.connected) {
+          mqttClient.publish(topic('ping'), JSON.stringify({ clientId }), { qos: 0 });
+          if (!welcomed) sendJoin();
+        }
+      }, 5000);
+      setTimeout(() => {
+        if (!welcomed) status('还没联系上房主：请确认房主页面开着、房间码没错；也可能是你们连到了不同的消息通道，让房主重新发邀请链接再点进来。');
+      }, 9000);
+      status('正在加入房间 ' + roomCode + ' …');
+    }
+  }
+
+  /* ---------- Worker WebSocket 通道 ---------- */
+  function wsSetup(asHost) {
+    const name = nickname(); if (!name) return;
+    ensureAudio();
+    mode = 'ws';
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(proto + '//' + location.host + '/ws?room=' + encodeURIComponent(roomCode));
+    ws.onopen = () => { ws.send(JSON.stringify({ type: 'join', clientId, name })); status('已连接服务器房间 ' + roomCode); };
+    ws.onmessage = ev => {
+      let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.type === 'welcome') {
+        mySeat = msg.seat; isHost = !!msg.isHost;
+        $('startBtn').disabled = !isHost;
+        status(mySeat >= 0 ? '已加入，座位' + (mySeat + 1) + (isHost ? '，你是房主' : '，等房主开始') : '房间已满，你在观战');
+        showInvite();
+      } else if (msg.type === 'view') {
+        isHost = !!msg.isHost; mySeat = msg.view.mySeat;
+        $('startBtn').disabled = !isHost;
+        onView(msg.view);
+      } else if (msg.type === 'error') toast(msg.message || '出错了');
+    };
+    ws.onclose = () => status('与服务器的连接断了，刷新页面可重连接回座位。');
+    ws.onerror = () => status('连不上服务器，请检查网络后刷新。');
+    void asHost;
+  }
+
+  /* ---------- 操作发送 ---------- */
+  function sendAction(action) {
+    ensureAudio();
+    if (mode === 'solo' || mode === 'mqtt-host') hostAction(mySeat, action);
+    else if (mode === 'mqtt-guest' && mqttClient) mqttClient.publish(topic('action'), JSON.stringify({ clientId, action }), { qos: 0 });
+    else if (mode === 'ws' && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'action', action }));
+  }
+
+  $('createBtn').onclick = () => {
+    if (!nickname()) return;
+    roomCode = genRoom();
+    if (TRANSPORT === 'ws') wsSetup(true); else mqttSetup(true);
+  };
+  $('joinBtn').onclick = () => {
+    if (!nickname()) return;
+    roomCode = $('roomInput').value.trim().toUpperCase();
+    if (!roomCode) { toast('填一下房间码，或点朋友发的邀请链接'); return; }
+    if (TRANSPORT === 'ws') wsSetup(false); else mqttSetup(false);
+  };
+  $('soloBtn').onclick = () => {
+    const name = nickname(); if (!name) return;
+    ensureAudio();
+    mode = 'solo'; roomCode = '';
+    hostInit(name);
+    $('startBtn').disabled = false;
+    status('单机模式：你和3个电脑打，点开始牌局。');
+    publishViews();
+    sendAction({ type: 'start' });
+  };
+  $('startBtn').onclick = () => sendAction({ type: 'start' });
+
+  /* ---------- 渲染 ---------- */
+  function badgeHTML(p) {
+    const tags = [];
+    if (p.seat === view.dealer) tags.push('<span class="dealer">庄</span>');
+    if (p.isAI) tags.push('电脑');
+    else if (!p.connected) tags.push('托管中');
+    else if (p.auto) tags.push('托管');
+    return '<div class="badge' + (view.phase !== 'lobby' && view.phase !== 'settlement' && view.turn === p.seat ? ' turn' : '') + '">' +
+      MJ.WIND_NAMES[p.seatWind] + '风 · ' + escapeHTML(p.name) + (tags.length ? '（' + tags.join('') + '）' : '') +
+      '<span class="score">' + p.score + '分</span></div>';
+  }
+  function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function meldsHTML(p) {
+    return p.melds.map(m => {
+      const n = m.type === 'pong' ? 3 : 4;
+      const tiles = [];
+      for (let i = 0; i < n; i++) {
+        if (m.type === 'ankong' && (i === 0 || i === 3)) tiles.push(backHTML('mini'));
+        else tiles.push(tileHTML(m.tile, 'mini'));
+      }
+      return '<span class="meldGroup">' + tiles.join('') + '</span>';
+    }).join('');
+  }
+  function oppHTML(p, vertical) {
+    const backs = Array.from({ length: p.handCount }, () => backHTML('mini')).join('');
+    return badgeHTML(p) + '<div class="backs">' + backs + '</div>' +
+      (p.melds.length ? '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center">' + meldsHTML(p) + '</div>' : '') +
+      '<div class="pool">' + p.discards.map(t => tileHTML(t, 'mini')).join('') + '</div>';
+    void vertical;
+  }
+  function onView(v) {
+    view = v;
+    if (v.mySeat != null && v.mySeat >= 0) mySeat = v.mySeat;
+    // 报牌：只报新日志
+    for (const entry of v.log) {
+      if (entry.seq > lastAnnounceSeq) {
+        if (lastAnnounceSeq !== 0 && entry.announce) {
+          speak(entry.announce);
+          if (['碰', '杠', '胡', '流局'].includes(entry.announce)) bigAnnounce(entry.announce);
+        }
+        lastAnnounceSeq = entry.seq;
+      }
+    }
+    $('seatList').innerHTML = v.players.map(p =>
+      '<div>' + (p.seat + 1) + '号位 ' + escapeHTML(p.name) + (p.isAI ? '（电脑）' : p.connected ? '' : '（托管）') + ' · ' + p.score + '分</div>').join('');
+    if (v.phase === 'lobby') { $('table').style.display = 'none'; $('lobby').style.display = 'block'; return; }
+    $('lobby').style.display = 'none';
+    $('table').style.display = 'block';
+    const base = mySeat >= 0 ? mySeat : 0;
+    const right = v.players[(base + 1) % 4], top = v.players[(base + 2) % 4], left = v.players[(base + 3) % 4], me = v.players[base];
+    $('oppTop').innerHTML = oppHTML(top);
+    $('oppRight').innerHTML = oppHTML(right, true);
+    $('oppLeft').innerHTML = oppHTML(left, true);
+    $('centerInfo').innerHTML = '第' + v.handNo + '局 · ' + MJ.WIND_NAMES[v.roundWind] + '圈 · 牌墙剩' + v.wallCount + '张' +
+      (roomCode ? '<br>房间 ' + roomCode : '<br>单机练习');
+    $('lastDiscard').innerHTML = v.lastDiscard
+      ? '<span>' + escapeHTML(v.players[v.lastDiscard.seat].name) + ' 打</span>' + tileHTML(v.lastDiscard.tile, 'mid2')
+      : '<span>—</span>';
+    $('log').innerHTML = v.log.slice(-4).map(e => escapeHTML(e.text)).join('<br>');
+    $('myPool').innerHTML = me.discards.map(t => tileHTML(t, 'mini')).join('');
+    $('myBar').innerHTML = badgeHTML(me) + '<span id="myMelds">' + meldsHTML(me) + '</span>';
+    renderHand(); renderActions();
+    if (v.phase === 'settlement' && v.settlement && settlementShownSeq !== v.seq) {
+      settlementShownSeq = v.seq;
+      showSettlement(v);
+    }
+    if (v.phase !== 'settlement') $('settlement').style.display = 'none';
+  }
+  function renderHand() {
+    const hand = view.myHand || [];
+    const drawnIdx = view.drawnTile != null ? hand.lastIndexOf(view.drawnTile) : -1;
+    $('hand').innerHTML = hand.map((t, i) =>
+      '<div class="tile' + (selectedTile === i ? ' sel' : '') + (i === drawnIdx && view.turn === mySeat ? ' drawn' : '') +
+      '" data-idx="' + i + '" data-tile="' + t + '">' + tileHTML(t).replace(/^<div class="tile[^>]*>|<\/div>$/g, '') + '</div>').join('');
+    $('hand').querySelectorAll('.tile').forEach(el => {
+      el.onclick = () => {
+        ensureAudio();
+        const idx = +el.dataset.idx, tile = +el.dataset.tile;
+        if (selectedTile === idx) { selectedTile = null; sendAction({ type: 'discard', tile }); }
+        else { selectedTile = idx; renderHand(); renderActions(); }
+      };
+    });
+  }
+  function renderActions() {
+    const v = view, box = $('actions');
+    let html = '', hint = '';
+    const myTurn = v.phase === 'discard' && v.turn === mySeat;
+    if (v.phase === 'settlement') {
+      html = isHost ? '<button id="nextBtn">下一局</button><button class="ghost" id="resetBtn">分数清零重开</button>'
+        : '<span>等房主开下一局…</span>';
+    } else if (v.rob && v.rob.canRob) {
+      html = '<button class="hu" id="robBtn">抢杠胡</button><button class="ghost" id="passBtn">过</button>';
+      hint = '有人开杠 ' + MJ.tileName(v.rob.tile) + '，你可以抢杠胡（开杠者包三家）';
+    } else if (v.claim) {
+      html = '<button id="pongBtn">碰</button>' +
+        (v.claim.canKong ? '<button id="kongBtn">明杠</button>' : '') +
+        '<button class="ghost" id="passBtn">过</button>';
+      hint = '可以碰' + (v.claim.canKong ? '/明杠 ' : ' ') + MJ.tileName(v.claim.tile);
+    } else if (myTurn) {
+      if (v.actions.canHu) html += '<button class="hu" id="huBtn">胡（' + v.actions.huFan + '番）</button>';
+      for (const t of v.actions.ankong) html += '<button data-ankong="' + t + '">暗杠' + MJ.tileShort(t) + '</button>';
+      for (const t of v.actions.jiagang) html += '<button data-jiagang="' + t + '">补杠' + MJ.tileShort(t) + '</button>';
+      if (selectedTile != null && v.myHand[selectedTile] != null)
+        html += '<button id="discardBtn">出 ' + MJ.tileName(v.myHand[selectedTile]) + '</button>';
+      hint = v.actions.huHint || (selectedTile != null ? '再点一次这张牌，或点出牌按钮' : '轮到你：点一张牌选中，再点一次打出');
+    } else if (v.phase === 'claim') hint = '等 ' + v.players[v.claimSeat].name + ' 碰/杠…';
+    else if (v.phase === 'robkong') hint = '有人开杠，等待是否抢杠…';
+    else hint = '等 ' + v.players[v.turn].name + ' 出牌…';
+    const me = v.players[mySeat >= 0 ? mySeat : 0];
+    if (mySeat >= 0 && v.phase !== 'settlement')
+      html += '<button class="ghost" id="autoBtn">' + (me && me.auto ? '取消托管' : '托管') + '</button>';
+    if (roomCode) html += '<button class="ghost" id="inviteBtn2">邀请链接</button>';
+    box.innerHTML = html;
+    $('hint').textContent = hint;
+    const bind = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+    bind('huBtn', () => sendAction({ type: 'hu' }));
+    bind('robBtn', () => sendAction({ type: 'robHu' }));
+    bind('passBtn', () => sendAction({ type: 'pass' }));
+    bind('pongBtn', () => sendAction({ type: 'pong' }));
+    bind('kongBtn', () => sendAction({ type: 'kong' }));
+    bind('discardBtn', () => { const t = view.myHand[selectedTile]; selectedTile = null; sendAction({ type: 'discard', tile: t }); });
+    bind('nextBtn', () => sendAction({ type: 'start' }));
+    bind('resetBtn', () => sendAction({ type: 'start', resetScores: true }));
+    bind('autoBtn', () => sendAction({ type: 'setAuto', auto: !(me && me.auto) }));
+    bind('inviteBtn2', async () => {
+      try { await navigator.clipboard.writeText(inviteUrl()); toast('邀请链接已复制'); }
+      catch (e) { toast(inviteUrl(), 6000); }
+    });
+    box.querySelectorAll('[data-ankong]').forEach(el => { el.onclick = () => sendAction({ type: 'ankong', tile: +el.dataset.ankong }); });
+    box.querySelectorAll('[data-jiagang]').forEach(el => { el.onclick = () => sendAction({ type: 'jiagang', tile: +el.dataset.jiagang }); });
+    renderCountdown();
+  }
+  function renderCountdown() {
+    if (!view || !view.actionDeadline) return;
+    const remain = Math.ceil((view.actionDeadline - Date.now()) / 1000);
+    if (remain > 0 && remain <= 30) {
+      const hint = $('hint');
+      if (hint && !hint.textContent.includes('秒后托管')) hint.textContent += '（' + remain + '秒后托管）';
+      else if (hint) hint.textContent = hint.textContent.replace(/（\d+秒后托管）/, '（' + remain + '秒后托管）');
+    }
+  }
+  function showSettlement(v) {
+    const s = v.settlement;
+    let html = '';
+    if (s.type === 'draw') {
+      html = '<h2>流局</h2><p>牌墙摸完，无人胡牌，庄家连庄。</p>';
+    } else {
+      html = '<h2>' + escapeHTML(s.winnerName) + (s.type === 'robkong' ? ' 抢杠胡' : ' 自摸胡') + ' · ' + s.total + '番' +
+        (s.capped ? '（封顶，原' + s.rawTotal + '番）' : '') + '</h2>';
+      html += '<div class="winHand">' + s.hand.map(t => tileHTML(t, 'mini')).join('') +
+        s.melds.map(m => '<span class="meldGroup">' + Array.from({ length: m.type === 'pong' ? 3 : 4 }, () => tileHTML(m.tile, 'mini')).join('') + '</span>').join('') + '</div>';
+      html += '<table>' + s.items.map(i => '<tr><td>' + escapeHTML(i.name) + '</td><td>' + i.fan + '番</td></tr>').join('') +
+        '<tr><td><b>合计</b></td><td><b>' + s.total + '番</b></td></tr></table>';
+      if (s.type === 'robkong') html += '<p>开杠者包三家。</p>';
+    }
+    html += '<table>' + v.players.map(p =>
+      '<tr><td>' + escapeHTML(p.name) + '</td><td class="' + (s.deltas[p.seat] > 0 ? 'pos' : s.deltas[p.seat] < 0 ? 'neg' : '') + '">' +
+      (s.deltas[p.seat] > 0 ? '+' : '') + s.deltas[p.seat] + '</td><td>累计 ' + p.score + '分</td></tr>').join('') + '</table>';
+    html += '<div style="display:flex;gap:8px;margin-top:12px">' +
+      (isHost ? '<button id="nextBtn2" style="flex:1">下一局</button>' : '<span style="flex:1">等房主开下一局…</span>') +
+      '<button class="ghost" id="closeSettle" style="color:#666;background:#eee">看牌桌</button></div>';
+    $('settlementCard').innerHTML = html;
+    $('settlement').style.display = 'flex';
+    const nb = $('nextBtn2'); if (nb) nb.onclick = () => { $('settlement').style.display = 'none'; sendAction({ type: 'start' }); };
+    $('closeSettle').onclick = () => { $('settlement').style.display = 'none'; };
+  }
+  if (params.get('room')) status('朋友邀请你进房间 ' + params.get('room').toUpperCase() + '：填昵称，点“加入房间”。');
+})();
+</script>
+</body>
+</html>
