@@ -792,13 +792,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MJ;
   const $ = id => document.getElementById(id);
   const TRANSPORT = window.__MJ_TRANSPORT__ || 'mqtt';
   const BROKERS = [
-    'wss://broker.emqx.io:8084/mqtt',
     'wss://broker-cn.emqx.io:8084/mqtt',
+    'wss://broker.emqx.io:8084/mqtt',
     'wss://test.mosquitto.org:8081/mqtt',
   ];
   const MQTT_CDNS = [
+    'https://gcore.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js',
+    'https://fastly.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js',
+    'https://testingcf.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js',
     'https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js',
-    'https://unpkg.com/mqtt@5/dist/mqtt.min.js',
   ];
   const params = new URLSearchParams(location.search);
   let clientId = localStorage.getItem('mj-client-id');
