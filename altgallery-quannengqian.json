@@ -109,15 +109,15 @@
    "name": "Bird Chaser",
    "type": "1",
    "bundleIdentifier": "com.wyatthoutz.birding",
-   "version": "2.57.0",
-   "versionDate": "2026-12-21",
+   "version": "2.58.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】基于 Capacitor 的 iOS 原生 eBird 观鸟目标追踪应用，需侧载安装到自己的设备。",
    "lock": "0",
-   "downloadURL": "https://github.com/WyattHoutz/birding-app/releases/download/v2.57.0/BirdChaser-unsigned.ipa",
+   "downloadURL": "https://github.com/WyattHoutz/birding-app/releases/download/v2.58.0/BirdChaser-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.wyatthoutz.birding.png",
    "tintColor": "7cadd2",
-   "size": "143747759"
+   "size": "143748776"
   },
   {
    "name": "Blinker Fluid",
@@ -137,15 +137,15 @@
    "name": "C64 Commander",
    "type": "1",
    "bundleIdentifier": "uk.gleissner.c64commander",
-   "version": "1.2.6",
-   "versionDate": "2026-12-19",
+   "version": "1.2.7",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】从 Android、iOS 或局域网自托管网页控制管理 Commodore 64 Ultimate 设备，支持多台设备。",
    "lock": "0",
-   "downloadURL": "https://github.com/chrisgleissner/c64commander/releases/download/1.2.6/c64commander-1.2.6-ios.ipa",
+   "downloadURL": "https://github.com/chrisgleissner/c64commander/releases/download/1.2.7/c64commander-1.2.7-ios.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/uk.gleissner.c64commander.png",
    "tintColor": "bea85c",
-   "size": "7702269"
+   "size": "7701541"
   },
   {
    "name": "CamGrid",
@@ -249,15 +249,15 @@
    "name": "DSH Go",
    "type": "1",
    "bundleIdentifier": "io.github.ccch1mneyyy.dshgo",
-   "version": "2.2.0",
-   "versionDate": "2026-12-20",
+   "version": "2.3.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】社区维护的iOS应用，以稳定上游IPA形式分发。",
    "lock": "0",
-   "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
+   "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://github.com/ccch1mneyyy.png",
    "tintColor": "4455AA",
-   "size": "171337977"
+   "size": "171934776"
   },
   {
    "name": "DSH Tether",
@@ -277,15 +277,15 @@
    "name": "DSMgr",
    "type": "1",
    "bundleIdentifier": "com.iky.dsmgr",
-   "version": "1.8.4",
-   "versionDate": "2026-12-18",
+   "version": "1.8.7",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】Synology NAS跨平台管理客户端，适配DSM 7.3/7.4，含AI运维助手。",
    "lock": "0",
-   "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.4/DSMgr-1.8.4.ipa",
+   "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.7/DSMgr-1.8.7.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/icon.webp",
    "tintColor": "1264D1",
-   "size": "16349084"
+   "size": "16605854"
   },
   {
    "name": "ezbeq",
@@ -361,29 +361,29 @@
    "name": "FlyEQ",
    "type": "1",
    "bundleIdentifier": "io.github.janhurn9400.FlyEQ",
-   "version": "0.9.19",
-   "versionDate": "2026-12-20",
+   "version": "0.9.20",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】适用于Airoha AB157x芯片的耳机控制应用，支持电量、降噪、EQ调节与个性化调音。",
    "lock": "0",
-   "downloadURL": "https://github.com/janhurn9400/FlyEQ/releases/download/v0.9.19/FlyEQ-0.9.19.ipa",
+   "downloadURL": "https://github.com/janhurn9400/FlyEQ/releases/download/v0.9.20/FlyEQ-0.9.20.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/janhurn9400/FlyEQ/main/altstore/icon.png",
    "tintColor": "7B6CFF",
-   "size": "7853691"
+   "size": "7885930"
   },
   {
    "name": "Ghost Remote",
    "type": "1",
    "bundleIdentifier": "wiki.qaq.GhostRemote",
-   "version": "1.7.3",
-   "versionDate": "2026-12-16T19:00:49Z",
+   "version": "1.7.4",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】无需越狱即可从iPhone/iPad远程打开运行iGhostVT的iPhone、iPad或Mac上的终端，通过六位验证码配对。",
    "lock": "0",
-   "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.3-464/GhostRemote-1.7.3-464.ipa",
+   "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.4-465/GhostRemote-1.7.4-465.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/icon.webp",
    "tintColor": "009051",
-   "size": "7457780"
+   "size": "7459039"
   },
   {
    "name": "Gopeed",
@@ -543,15 +543,15 @@
    "name": "Kikoto",
    "type": "1",
    "bundleIdentifier": "com.yexca.kikoto",
-   "version": "0.13.0",
-   "versionDate": "2026-12-17",
+   "version": "0.13.1",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】自托管软件，按DLsite产品代码管理作品条目，支持本地、远程源及多端访问。",
    "lock": "0",
-   "downloadURL": "https://github.com/yexca/kikoto/releases/download/v0.13.0/kikoto-0.13.0-unsigned.ipa",
+   "downloadURL": "https://github.com/yexca/kikoto/releases/download/v0.13.1/kikoto-0.13.1-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.yexca.kikoto.png",
    "tintColor": "db9a9d",
-   "size": "5974394"
+   "size": "6008404"
   },
   {
    "name": "KittenTTS",
@@ -1089,15 +1089,15 @@
    "name": "Reynard Browser",
    "type": "1",
    "bundleIdentifier": "com.minh-ton.Reynard",
-   "version": "0.25.1",
-   "versionDate": "2026-12-15T15:21:21Z",
+   "version": "0.26.0",
+   "versionDate": "2026-12-23",
    "versionDescription": "【工具】实验性Gecko内核iOS浏览器，不使用WebKit。",
    "lock": "0",
-   "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.25.1/Reynard-Jailbroken.ipa",
+   "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.26.0/Reynard-Jailbroken.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/ztoooooo/sidestore@main/icons/minh-ton-reynard-browser.png",
    "tintColor": "0A84FF",
-   "size": "111193083"
+   "size": "111399222"
   },
   {
    "name": "Roam Control",
@@ -1131,15 +1131,15 @@
    "name": "Rust DICOM Station",
    "type": "1",
    "bundleIdentifier": "io.github.alexprotom.rust-dicom-station",
-   "version": "0.12.18",
-   "versionDate": "2026-12-21",
+   "version": "0.12.19",
+   "versionDate": "2026-12-22",
    "versionDescription": "【工具】Rust开源医学影像与放疗平台，支持DICOM查看与AI分割。",
    "lock": "0",
-   "downloadURL": "https://github.com/alexprotom/rust-dicom-station/releases/download/v0.12.18/rust-dicom-station-0.12.18-ios.ipa",
+   "downloadURL": "https://github.com/alexprotom/rust-dicom-station/releases/download/v0.12.19/rust-dicom-station-0.12.19-ios.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/io.github.alexprotom.rust-dicom-station.png",
    "tintColor": "0284c7",
-   "size": "32440197"
+   "size": "32523743"
   },
   {
    "name": "RustRadar",
@@ -1691,15 +1691,15 @@
    "name": "Alembic",
    "type": "1",
    "bundleIdentifier": "app.alembic.ios",
-   "version": "1.1",
-   "versionDate": "2026-12-16",
+   "version": "1.2",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】视频下载与转换工具，支持MKV/WebM转MP4及大字体优化界面。",
    "lock": "0",
-   "downloadURL": "https://github.com/RatterAU/Alembic/releases/download/v1.1/Alembic.ipa",
+   "downloadURL": "https://github.com/RatterAU/Alembic/releases/download/v1.2/Alembic.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://ratterau.github.io/apps/icons/alembic.png",
    "tintColor": "0B57D0",
-   "size": "17288353"
+   "size": "17419556"
   },
   {
    "name": "An1me Tracker",
@@ -1817,15 +1817,15 @@
    "name": "Antunes",
    "type": "1",
    "bundleIdentifier": "com.antunes.app",
-   "version": "4.7",
-   "versionDate": "2026-12-21",
+   "version": "4.8",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】聚合网易云、QQ、酷狗等五家音乐的开源客户端，支持搜索、歌单、歌词与离线播放。",
    "lock": "0",
-   "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.7/Antunes-4.7.ipa",
+   "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.8/Antunes-4.8.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp",
    "tintColor": "0A84FF",
-   "size": "12647776"
+   "size": "12722291"
   },
   {
    "name": "Arc TV",
@@ -1915,15 +1915,15 @@
    "name": "BiliSail",
    "type": "1",
    "bundleIdentifier": "dev.bilisail.bilisail",
-   "version": "1.3.4+0",
-   "versionDate": "2026-12-20",
+   "version": "1.3.4+1",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】专注观看体验的跨平台 BiliBili 第三方客户端，支持视频、影视、直播、课程播放与离线下载。",
    "lock": "0",
-   "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B0/BiliSail-1.3.4+0-ios-arm64-unsigned.ipa",
+   "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4+1/BiliSail-1.3.4+1-ios-arm64-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp",
    "tintColor": "F06080",
-   "size": "49005560"
+   "size": "49021933"
   },
   {
    "name": "BitChord",
@@ -2013,15 +2013,15 @@
    "name": "cilicili",
    "type": "1",
    "bundleIdentifier": "com.rayc.cilicili",
-   "version": "2.2.3",
-   "versionDate": "2026-12-18",
+   "version": "2.2.4",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】cilicili是SwiftUI开发的BiliBili第三方客户端，探索轻量化的浏览、动态、播放及弹幕体验。",
    "lock": "0",
-   "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
+   "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/icon.webp",
    "tintColor": "F06090",
-   "size": "25320689"
+   "size": "26321235"
   },
   {
    "name": "Coda",
@@ -2111,15 +2111,15 @@
    "name": "CupO-X",
    "type": "1",
    "bundleIdentifier": "com.cupo.x",
-   "version": "1.0.30",
-   "versionDate": "2026-12-21",
+   "version": "1.0.31",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】CupO-X是跨平台影视直播播放器，支持自定义订阅、M3U/TXT列表、多音轨字幕及断点续播。",
    "lock": "0",
-   "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.30/CupO-X-v1.0.30-ios-unsigned.ipa",
+   "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.31/CupO-X-v1.0.31-ios-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/kbykb/CupO-X/v1.0.20/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png",
    "tintColor": "4E8DF5",
-   "size": "16881294"
+   "size": "16890334"
   },
   {
    "name": "Cupola",
@@ -2139,15 +2139,15 @@
    "name": "DouDuo",
    "type": "1",
    "bundleIdentifier": "me.rrmm.douduo",
-   "version": "3.1.1",
-   "versionDate": "2026-12-21",
+   "version": "3.1.2",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】原生SwiftUI第三方抖音客户端，适配iPad与折叠屏，需自签IPA。",
    "lock": "0",
-   "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.1.1/DouDuo-3.1.1-unsigned.ipa",
+   "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.1.2/DouDuo-3.1.2-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/icon.webp",
    "tintColor": "FE2C55",
-   "size": "24542189"
+   "size": "24562638"
   },
   {
    "name": "DreamPlayer",
@@ -2265,29 +2265,29 @@
    "name": "Hubblarr",
    "type": "1",
    "bundleIdentifier": "dev.giraycoskun.hubblarr",
-   "version": "0.5.0",
-   "versionDate": "2026-12-21",
+   "version": "0.5.1",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】自托管媒体栈的原生SwiftUI客户端，可浏览Sonarr与Radarr、管理下载、审批Seerr请求并接收本地提醒，AltStore侧载版。",
    "lock": "0",
-   "downloadURL": "https://github.com/giraycoskun/hubblarr/releases/download/ios-v0.5.0/Hubblarr.ipa",
+   "downloadURL": "https://github.com/giraycoskun/hubblarr/releases/download/ios-v0.5.1/Hubblarr.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/giraycoskun/hubblarr/main/ios/altstore/icon-512.png",
    "tintColor": "3DD6C0",
-   "size": "1270396"
+   "size": "1270258"
   },
   {
    "name": "ISPlayer",
    "type": "1",
    "bundleIdentifier": "com.InputStreamPlayer",
-   "version": "0.10.05",
-   "versionDate": "2026-12-21",
+   "version": "0.12.00",
+   "versionDate": "2026-12-23",
    "versionDescription": "【影音】用于播放自有直播电视、电影和剧集播放列表的播放器，支持多平台，不内置内容源。",
    "lock": "0",
-   "downloadURL": "https://github.com/jopsis/InputStreamPlayer/releases/download/v0.10.05/InputStreamPlayer-iOS-0.10.05-158-unsigned.ipa",
+   "downloadURL": "https://github.com/jopsis/InputStreamPlayer/releases/download/v0.12.00/InputStreamPlayer-iOS-0.12.00-160-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.InputStreamPlayer.png",
    "tintColor": "098355",
-   "size": "21286745"
+   "size": "21499498"
   },
   {
    "name": "i短剧",
@@ -2587,15 +2587,15 @@
    "name": "MiruShin",
    "type": "1",
    "bundleIdentifier": "com.emp0ry.mirushin",
-   "version": "3.3.12",
-   "versionDate": "2026-12-20",
+   "version": "3.3.19",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】浏览TMDB与AniList影视动漫，收藏并追踪剧集章节进度。",
    "lock": "0",
-   "downloadURL": "https://github.com/emp0ry/MiruShin/releases/download/v3.3.12/MiruShin-ios-v3.3.12.ipa",
+   "downloadURL": "https://github.com/emp0ry/MiruShin/releases/download/v3.3.19/MiruShin-ios-v3.3.19.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.emp0ry.mirushin.png",
    "tintColor": "9d56cc",
-   "size": "59337437"
+   "size": "59080638"
   },
   {
    "name": "mLabeler",
@@ -2685,15 +2685,15 @@
    "name": "MoviePilot",
    "type": "1",
    "bundleIdentifier": "org.moviepilot.app",
-   "version": "2.1.4",
-   "versionDate": "2026-12-17T05:52:12Z",
+   "version": "2.1.5",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】MoviePilot的iOS原生客户端，支持Liquid Glass与侧滑返回。",
    "lock": "0",
-   "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
+   "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.5/MoviePilot-2.1.5-ios-legacy-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/icon.webp",
    "tintColor": "8844F6",
-   "size": "30537621"
+   "size": "31067285"
   },
   {
    "name": "MoviePilotLite",
@@ -2797,15 +2797,15 @@
    "name": "Netfish",
    "type": "1",
    "bundleIdentifier": "app.netfish.ios",
-   "version": "0.9.12",
-   "versionDate": "2026-12-21",
+   "version": "0.9.13",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】家庭媒体服务器的Netflix风格入口，整合Jellyfin等服务。",
    "lock": "0",
-   "downloadURL": "https://github.com/ravifrancesco/netfish/releases/download/v0.9.12/Netfish-ios.ipa",
+   "downloadURL": "https://github.com/ravifrancesco/netfish/releases/download/v0.9.13/Netfish-ios.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/app.netfish.ios.png",
    "tintColor": "337b7b",
-   "size": "4711450"
+   "size": "4711452"
   },
   {
    "name": "Newtube",
@@ -2923,15 +2923,15 @@
    "name": "Orfeo",
    "type": "1",
    "bundleIdentifier": "com.knightabdo.knightmusic",
-   "version": "2.1.5",
-   "versionDate": "2026-12-21",
+   "version": "2.1.8",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】Orfeo 是开源音乐应用，支持 Navidrome 等服务器，具备离线库、自动混音及锁屏动画功能。",
    "lock": "0",
-   "downloadURL": "https://github.com/KNIGHTABDO/orfeo/releases/download/v2.1.5/Orfeo.ipa",
+   "downloadURL": "https://github.com/KNIGHTABDO/orfeo/releases/download/v2.1.8/Orfeo.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.knightabdo.knightmusic.png",
    "tintColor": "d81f45",
-   "size": "158300993"
+   "size": "158342256"
   },
   {
    "name": "Otraku",
@@ -3119,15 +3119,15 @@
    "name": "Resonus",
    "type": "1",
    "bundleIdentifier": "com.juananzzz.resonus",
-   "version": "0.8.12",
-   "versionDate": "2026-12-21",
+   "version": "0.8.13",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】音乐播放器，连接Navidrome、Jellyfin等服务器或播放本地文件。",
    "lock": "0",
-   "downloadURL": "https://github.com/juananzzz/resonus/releases/download/v0.8.12/resonus-v0.8.12.ipa",
+   "downloadURL": "https://github.com/juananzzz/resonus/releases/download/v0.8.13/resonus-v0.8.13.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.juananzzz.resonus.png",
    "tintColor": "2cc043",
-   "size": "22353049"
+   "size": "22469724"
   },
   {
    "name": "Rewound",
@@ -3301,15 +3301,15 @@
    "name": "Sonar",
    "type": "1",
    "bundleIdentifier": "cn.bobochang.sonar",
-   "version": "1.0.0",
-   "versionDate": "2026-10-29",
+   "version": "1.0.2",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】原生音乐播放器，支持本地离线播放、歌词与在线查询。",
    "lock": "0",
-   "downloadURL": "https://github.com/can4hou6joeng4/Sonar/releases/download/v1.0.0-preview.5/Sonar-1.0-build27-unsigned.ipa",
+   "downloadURL": "https://github.com/can4hou6joeng4/Sonar/releases/download/v1.0.2/Sonar-1.0.2-build37-shareable-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/cn.bobochang.sonar.png",
    "tintColor": "c96e60",
-   "size": "2936112"
+   "size": "4342147"
   },
   {
    "name": "Sonara",
@@ -3581,15 +3581,15 @@
    "name": "Voxline",
    "type": "1",
    "bundleIdentifier": "dev.voxline.ios",
-   "version": "1.4.0",
-   "versionDate": "2026-12-14",
+   "version": "1.6.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【影音】字幕转录、翻译与校对工具，支持硬软字幕导出。",
    "lock": "0",
-   "downloadURL": "https://github.com/yamakze/Voxline/releases/download/v1.4.0/Voxline-iOS-1.4.0.ipa",
+   "downloadURL": "https://github.com/yamakze/Voxline/releases/download/v1.6.0/Voxline-iOS-1.6.0.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/dev.voxline.ios.png",
    "tintColor": "52b1f6",
-   "size": "6633668"
+   "size": "7444957"
   },
   {
    "name": "Yattee",
@@ -3861,15 +3861,15 @@
    "name": "Manatan",
    "type": "1",
    "bundleIdentifier": "app.mangatan.mangatan",
-   "version": "6.4.21",
-   "versionDate": "2026-12-21",
+   "version": "6.4.22",
+   "versionDate": "2026-12-22",
    "versionDescription": "【阅读】看动漫、读漫画小说并查词学语言的一体化应用。",
    "lock": "0",
-   "downloadURL": "https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-v6.4.21-iOS.ipa",
+   "downloadURL": "https://github.com/KolbyML/Manatan/releases/download/v6.4.22/Manatan-v6.4.22-iOS.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/app.mangatan.mangatan.png",
    "tintColor": "1a71e4",
-   "size": "315881779"
+   "size": "314643928"
   },
   {
    "name": "Mangatan",
@@ -4043,29 +4043,29 @@
    "name": "PixAP",
    "type": "1",
    "bundleIdentifier": "com.duke486.pixez.ipad",
-   "version": "2.4.4",
-   "versionDate": "2026-12-20",
+   "version": "3.0.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【阅读】原生Pixiv客户端，浏览插画漫画小说，支持离线与AI翻译。",
    "lock": "0",
-   "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.4.4/PixAP-iOS.ipa",
+   "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.0/PixAP-iOS.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/icon.webp",
    "tintColor": "42A5F5",
-   "size": "17240268"
+   "size": "18336024"
   },
   {
    "name": "Pixiv-SwiftUI",
    "type": "1",
    "bundleIdentifier": "org.eu.eslzzyl.Pixiv-SwiftUI",
-   "version": "0.17.1",
-   "versionDate": "2026-12-21",
+   "version": "0.17.2",
+   "versionDate": "2026-12-22",
    "versionDescription": "【阅读】SwiftUI开发的Pixiv第三方客户端，支持插画漫画小说推荐搜索收藏与下载。",
    "lock": "0",
-   "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.1/Pixiv-SwiftUI.ipa",
+   "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.2/Pixiv-SwiftUI.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/icon.webp",
    "tintColor": "13A1FD",
-   "size": "13400842"
+   "size": "13402745"
   },
   {
    "name": "ReadAware",
@@ -4085,15 +4085,15 @@
    "name": "ReadiLeaf",
    "type": "1",
    "bundleIdentifier": "io.github.possiblypengu.readileaf",
-   "version": "2.20.606",
-   "versionDate": "2026-12-21",
+   "version": "2.20.608",
+   "versionDate": "2026-12-22",
    "versionDescription": "【阅读】iOS电子书与有声书播放器，书籍与进度均本地存储。",
    "lock": "0",
-   "downloadURL": "https://github.com/PossiblyPengu/Vivarium-Reader/releases/download/v2.20.606/Vivarium.ipa",
+   "downloadURL": "https://github.com/PossiblyPengu/Vivarium-Reader/releases/download/v2.20.608/Vivarium.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/io.github.possiblypengu.readileaf.png",
    "tintColor": "3c8f31",
-   "size": "32479462"
+   "size": "32896411"
   },
   {
    "name": "Reverse Panels",
@@ -4211,15 +4211,15 @@
    "name": "VeneraNext",
    "type": "1",
    "bundleIdentifier": "com.github.cyrilpeng.veneranext",
-   "version": "1.20.2",
-   "versionDate": "2026-12-18",
+   "version": "1.21.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【阅读】跨平台漫画阅读器，支持本地、WebDAV与网络漫画源。",
    "lock": "0",
-   "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.2/VeneraNext-ios-1.20.2+259.ipa",
+   "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.21.0/VeneraNext-ios-1.21.0+260.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/icon.webp",
    "tintColor": "2090E0",
-   "size": "22168163"
+   "size": "22276471"
   },
   {
    "name": "VeneraX",
@@ -4925,15 +4925,15 @@
    "name": "ICO",
    "type": "1",
    "bundleIdentifier": "com.defnf.icopc",
-   "version": "0.12.6",
-   "versionDate": "2026-12-19",
+   "version": "0.12.7",
+   "versionDate": "2026-12-23",
    "versionDescription": "【游戏】让《ICO》（2001）作为普通程序运行在Windows/Linux、Steam Deck、ARM掌机、Android、iPhone与Apple Silicon Mac上。",
    "lock": "0",
-   "downloadURL": "https://github.com/nathanialf/ico-pc/releases/download/v0.12.6/ico-pc-v0.12.6-ios-unsigned.ipa",
+   "downloadURL": "https://github.com/nathanialf/ico-pc/releases/download/v0.12.7/ico-pc-v0.12.7-ios-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/placeholder.png",
    "tintColor": "6156e2",
-   "size": "11654356"
+   "size": "11733491"
   },
   {
    "name": "iCSM",
@@ -5751,15 +5751,15 @@
    "name": "S2Arm",
    "type": "1",
    "bundleIdentifier": "io.s2arm.games",
-   "version": "0.8.4",
-   "versionDate": "2026-12-21",
+   "version": "0.8.5",
+   "versionDate": "2026-12-22",
    "versionDescription": "【游戏】在iPhone、iPad、Mac与Android原生运行Switch游戏。",
    "lock": "0",
-   "downloadURL": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.4/S2Arm.ipa",
+   "downloadURL": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.5/S2Arm.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://github.com/jhaizhou-ops.png",
    "tintColor": "4455AA",
-   "size": "76234273"
+   "size": "76236687"
   },
   {
    "name": "ScummVM",
@@ -6690,14 +6690,14 @@
    "type": "1",
    "bundleIdentifier": "com.joemattiello.iCube",
    "version": "1.0.0",
-   "versionDate": "2026-12-21",
+   "versionDate": "2026-12-22",
    "versionDescription": "【模拟器】iOS与tvOS上的GameCube及Wii模拟器，基于Dolphin，支持手柄、存档与实时保存。",
    "lock": "0",
-   "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1560/Non-Jailbroken.ipa",
+   "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1584/Non-Jailbroken.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://icube-emu.com/icon-1024.png",
    "tintColor": "3B82F6",
-   "size": "146540117"
+   "size": "146641561"
   },
   {
    "name": "iDeck",
@@ -6717,15 +6717,15 @@
    "name": "iFly",
    "type": "1",
    "bundleIdentifier": "com.provenance.ifly",
-   "version": "1.0.0+1797832485",
-   "versionDate": "2026-12-21",
+   "version": "1.0.0+1797942104",
+   "versionDate": "2026-12-22",
    "versionDescription": "【模拟器】iOS与tvOS上的Sega Dreamcast模拟器，支持手柄、存档、高分辨率渲染及快进功能。",
    "lock": "0",
-   "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1797832485/iFly-1.0.0-1797832485.ipa",
+   "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1797942104/iFly-1.0.0-1797942104.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://ifly-emu.com/icon-1024.png",
    "tintColor": "ff6900",
-   "size": "111576069"
+   "size": "111819901"
   },
   {
    "name": "iNDS",
@@ -6955,15 +6955,15 @@
    "name": "PPSSPP",
    "type": "1",
    "bundleIdentifier": "org.ppsspp.ppsspp",
-   "version": "20000.1.0",
-   "versionDate": "2026-12-16T20:55:29Z",
+   "version": "20000.2.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【模拟器】开源PSP模拟器，在iPhone与iPad运行PlayStation Portable游戏。",
    "lock": "0",
-   "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-iOS-v2.0.1.ipa",
+   "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-iOS-v2.0.2.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/ztoooooo/sidestore@main/icons/hrydgard-ppsspp.png",
    "tintColor": "0A84FF",
-   "size": "20507061"
+   "size": "20556282"
   },
   {
    "name": "Provenance",
@@ -7039,15 +7039,15 @@
    "name": "RewindBox",
    "type": "1",
    "bundleIdentifier": "com.neogamelab.neostation",
-   "version": "0.0.11",
-   "versionDate": "2026-11-10T19:41:55Z",
+   "version": "0.0.12",
+   "versionDate": "2026-12-23",
    "versionDescription": "【模拟器】iPhone/iPad模拟器前端，整合Libretro等多种运行时与游戏库。",
    "lock": "0",
-   "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
+   "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RewindBox/icon.webp",
    "tintColor": "50DD8B",
-   "size": "267033667"
+   "size": "373145082"
   },
   {
    "name": "RPCS3",
@@ -7193,15 +7193,15 @@
    "name": "XeniOS",
    "type": "1",
    "bundleIdentifier": "com.xenios.jp",
-   "version": "2.4.6",
-   "versionDate": "2026-12-21",
+   "version": "2.4.7",
+   "versionDate": "2026-12-22",
    "versionDescription": "【模拟器】Xenia分支，在iPhone与iPad上模拟Xbox 360。",
    "lock": "0",
-   "downloadURL": "https://github.com/xenios-jp/XeniOS/releases/download/release-v2.4.6-build-12579/xenios_ios_iphone_ipad.ipa",
+   "downloadURL": "https://github.com/xenios-jp/XeniOS/releases/download/release-v2.4.7-build-12582/xenios_ios_iphone_ipad.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/ztoooooo/sidestore@main/icons/xenios-jp-xenios.png",
    "tintColor": "0A84FF",
-   "size": "46913181"
+   "size": "46913203"
   },
   {
    "name": "Aria",
@@ -7515,15 +7515,15 @@
    "name": "Swift C001APK",
    "type": "1",
    "bundleIdentifier": "app.asxw.s001.ios",
-   "version": "2.5.2",
-   "versionDate": "2026-12-12T09:51:33Z",
+   "version": "3.0.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【社交】Swift C001APK：原生SwiftUI酷安客户端，支持液态玻璃界面、实况图片及关键词过滤。",
    "lock": "0",
-   "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa",
+   "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/icon.webp",
    "tintColor": "0FC060",
-   "size": "10450528"
+   "size": "11329022"
   },
   {
    "name": "TiebaPure",
@@ -7557,15 +7557,15 @@
    "name": "VRCM",
    "type": "1",
    "bundleIdentifier": "io.github.vrcmteam.vrcm",
-   "version": "1.1.6",
-   "versionDate": "2026-11-16T13:50:14Z",
+   "version": "1.1.7",
+   "versionDate": "2026-12-22",
    "versionDescription": "【社交】VRChat手机伴侣，管理社交圈与世界链接。",
    "lock": "0",
-   "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.6/VRCM-v1.1.6.ipa",
+   "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/VRCM/icon.webp",
    "tintColor": "70B0F0",
-   "size": "23232985"
+   "size": "27135355"
   },
   {
    "name": "Winston",
@@ -7666,18 +7666,18 @@
    "size": "12327391"
   },
   {
-   "name": "BrewLog",
+   "name": "BrewCurve",
    "type": "1",
    "bundleIdentifier": "com.brewlog.app",
-   "version": "2.31.1",
-   "versionDate": "2026-12-21",
+   "version": "3.1.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【效率】咖啡冲煮记录应用，首次启动引导连接意式咖啡机（如 Decent DE1、La Marzocco）并管理冲煮数据。",
    "lock": "0",
-   "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.31.1/BrewLog.ipa",
+   "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v3.1.0/BrewCurve.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.brewlog.app.png",
    "tintColor": "b96e3e",
-   "size": "13377271"
+   "size": "14304675"
   },
   {
    "name": "Dream Catcher",
@@ -7767,15 +7767,15 @@
    "name": "LecCheck",
    "type": "1",
    "bundleIdentifier": "com.leccheck.app",
-   "version": "2.3.0",
-   "versionDate": "2026-12-20",
+   "version": "2.4.0",
+   "versionDate": "2026-12-22",
    "versionDescription": "【效率】课程出勤记录应用，离线优先并多端同步。",
    "lock": "0",
-   "downloadURL": "https://github.com/Emanuel4100/LecCheck2/releases/download/v2.3.0-beta/LecCheck-2.3.0-beta-ios.ipa",
+   "downloadURL": "https://github.com/Emanuel4100/LecCheck2/releases/download/v2.4.0-beta/LecCheck-2.4.0-beta-ios.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.leccheck.app.png",
    "tintColor": "5367d1",
-   "size": "11897019"
+   "size": "11913646"
   },
   {
    "name": "Nightfall Sleep",
@@ -7963,15 +7963,15 @@
    "name": "Dieter",
    "type": "1",
    "bundleIdentifier": "com.getdieter.ios",
-   "version": "0.7.476",
-   "versionDate": "2026-12-21",
+   "version": "0.7.477",
+   "versionDate": "2026-12-22",
    "versionDescription": "【开发】Dieter是本地编码代理工作区，支持Codex/Claude Code等，守护进程保持代理在Git检出旁运行。",
    "lock": "0",
-   "downloadURL": "https://github.com/dbpprt/dieter/releases/download/v0.7.476/Dieter-iOS.ipa",
+   "downloadURL": "https://github.com/dbpprt/dieter/releases/download/v0.7.477/Dieter-iOS.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/com.getdieter.ios.png",
    "tintColor": "3f748a",
-   "size": "71284469"
+   "size": "71346080"
   },
   {
    "name": "Dylix",
@@ -7991,15 +7991,15 @@
    "name": "Floe Agent",
    "type": "1",
    "bundleIdentifier": "org.floeagent.ios",
-   "version": "1.9.10",
-   "versionDate": "2026-12-21",
+   "version": "1.9.11",
+   "versionDate": "2026-12-22",
    "versionDescription": "【开发】iPad上的AI代理，可建网站并预览编辑HTML。",
    "lock": "0",
-   "downloadURL": "https://github.com/JiangNanGenius/floe-agent/releases/download/v1.9.10/Floe-Agent-1.9.10-build438-unsigned.ipa",
+   "downloadURL": "https://github.com/JiangNanGenius/floe-agent/releases/download/v1.9.11/Floe-Agent-1.9.11-build439-unsigned.ipa",
    "isLanZouCloud": "0",
    "iconURL": "https://cdn.jsdelivr.net/gh/RipeStore/altmaker@main/icons/org.floeagent.ios.png",
    "tintColor": "3665ed",
-   "size": "759787084"
+   "size": "760022164"
   },
   {
    "name": "GitWriter",
